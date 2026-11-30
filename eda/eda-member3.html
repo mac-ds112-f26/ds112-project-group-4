@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Member 3 First Name &amp; Last Name Initial – Project Title</title>
+<title>ELI STOTTRUP EDA GROUP MEMBER3 – Project Title</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -307,7 +307,7 @@ cookieconsent.run({
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member3.html"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member3.html"><span class="chapter-title">ELI STOTTRUP EDA GROUP MEMBER3</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -365,12 +365,12 @@ cookieconsent.run({
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">EDA for Pokemon TCG sets: EX Dragon Frontiers (2006) vs.&nbsp;Prismatic Evolutions (2025).</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a>
+  <a href="../eda/eda-member3.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">ELI STOTTRUP EDA GROUP MEMBER3</span></a>
   </div>
 </li>
       </ul>
@@ -423,9 +423,9 @@ cookieconsent.run({
 <main class="content column-page-right" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member3.html"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-member1.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/eda-member3.html"><span class="chapter-title">ELI STOTTRUP EDA GROUP MEMBER3</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Member 3 First Name &amp; Last Name Initial</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">ELI STOTTRUP EDA GROUP MEMBER3</span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -442,7 +442,626 @@ cookieconsent.run({
 </header>
 
 
-<p>Your exploratory data analysis of the team datasets go here.</p>
+<p>Exploratory Data analysis of price distribution across pokemon cards using a dataset of the XY Base set.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">#first I am going to generally visualize the data using summarytools and dataExplorer</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="fu">library</span>(DataExplorer)</span>
+<span id="cb1-4"><a href="#cb1-4"></a><span class="fu">library</span>(summarytools)</span>
+<span id="cb1-5"><a href="#cb1-5"></a></span>
+<span id="cb1-6"><a href="#cb1-6"></a>xy_base <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"XYBaseSetProductsAndPrices.csv"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7"></a></span>
+<span id="cb1-8"><a href="#cb1-8"></a>xy_base <span class="ot">&lt;-</span> xy_base <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(extHP))</span>
+<span id="cb1-10"><a href="#cb1-10"></a></span>
+<span id="cb1-11"><a href="#cb1-11"></a><span class="fu">plot_density</span>(xy_base)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a>  <span class="fu">dfSummary</span>(</span>
+<span id="cb2-3"><a href="#cb2-3"></a>    <span class="at">graph.col =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-4"><a href="#cb2-4"></a>    <span class="at">style =</span> <span class="st">"grid"</span></span>
+<span id="cb2-5"><a href="#cb2-5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6"></a>  <span class="fu">stview</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>#looking at the density plots provided prices of the individual pokemon are all very skewed to the left meaning that the majority of the cards within any given set are worth very little. However high prices are able to reach thousands of dollars I am intrigued to see what the makes these cards so much more valuable in comparison.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="co">#to explore this relationship I am going to look at certain variables to see its relationship with price.</span></span>
+<span id="cb3-2"><a href="#cb3-2"></a></span>
+<span id="cb3-3"><a href="#cb3-3"></a><span class="co">#here I am looking at the relationship between market price and the pokemon card type. Here I can see that there is an outlier of a card that is pressing up the average value of water cards. </span></span>
+<span id="cb3-4"><a href="#cb3-4"></a><span class="fu">stby</span>(</span>
+<span id="cb3-5"><a href="#cb3-5"></a>  <span class="at">data =</span> xy_base<span class="sc">$</span>marketPrice, </span>
+<span id="cb3-6"><a href="#cb3-6"></a>  <span class="at">INDICES =</span> xy_base<span class="sc">$</span>extCardType, </span>
+<span id="cb3-7"><a href="#cb3-7"></a>  <span class="at">FUN =</span> descr, </span>
+<span id="cb3-8"><a href="#cb3-8"></a>  <span class="at">stats =</span> <span class="st">"common"</span></span>
+<span id="cb3-9"><a href="#cb3-9"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Descriptive Statistics  
+marketPrice by extCardType  
+Data Frame: xy_base  
+N: 269  
+
+                  Colorless   Darkness   Energy    Fairy   Fighting     Fire    Grass     Item
+--------------- ----------- ---------- -------- -------- ---------- -------- -------- --------
+           Mean        0.92       5.66     1.52     9.08       0.60     1.00     5.44     1.40
+        Std.Dev        1.40      20.68     0.94    25.09       0.29     0.80    20.22     1.81
+            Min        0.20       0.19     0.59     0.29       0.22     0.26     0.24     0.17
+         Median        0.66       0.73     1.08     2.20       0.67     0.64     0.74     0.68
+            Max        8.45     101.59     3.38   119.20       1.11     3.02   125.51     5.64
+        N.Valid       34.00      24.00    11.00    22.00      20.00    18.00    39.00    18.00
+              N       34.00      24.00    11.00    22.00      20.00    18.00    39.00    18.00
+      Pct.Valid      100.00     100.00   100.00   100.00     100.00   100.00   100.00   100.00
+
+Table: Table continues below
+
+ 
+
+                  Lightning    Metal   Psychic   Stadium   Supporter    Water
+--------------- ----------- -------- --------- --------- ----------- --------
+           Mean        9.44     4.00      1.43      0.42        0.51    11.06
+        Std.Dev       16.84    10.48      1.61      0.24        0.32    35.21
+            Min        0.21     0.20      0.20      0.24        0.17     0.20
+         Median        2.90     0.76      0.72      0.35        0.45     0.96
+            Max       55.50    40.15      5.70      0.75        1.11   176.66
+        N.Valid       10.00    14.00     22.00      4.00        8.00    25.00
+              N       10.00    14.00     22.00      4.00        8.00    25.00
+      Pct.Valid      100.00   100.00    100.00    100.00      100.00   100.00</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>  <span class="co">#exploring this high value water card further I will take the highest priced water cards to see what atributes </span></span>
+<span id="cb5-2"><a href="#cb5-2"></a>  <span class="co">#the card has and I will record them and use them to look at other high priced cards and their similarities. </span></span>
+<span id="cb5-3"><a href="#cb5-3"></a></span>
+<span id="cb5-4"><a href="#cb5-4"></a>  xy_base <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5"></a>    <span class="fu">filter</span>(extCardType <span class="sc">==</span> <span class="st">"Water"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(marketPrice)) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7"></a>    <span class="fu">head</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  productId                        name                 cleanName
+1     83902 Blastoise EX (142 Full Art) Blastoise EX 142 Full Art
+                                                    imageUrl categoryId groupId
+1 https://tcgplayer-cdn.tcgplayer.com/product/83902_200w.jpg          3    1387
+                         url              modifiedOn imageCount extNumber
+1 https://cpt.tcgcsv.com/3BH 2022-12-14T18:31:20.743          1   142/146
+   extRarity extCardType extHP extStage extCardText
+1 Ultra Rare       Water   180    Basic            
+                                                                                                                                                                   extAttack1
+1 [2] Rapid Spin (30) \n&lt;br&gt;Switch this Pokemon with 1 of your Benched Pokemon.  Then, your opponent switches his or her Active Pokemon with 1 of his or her Benched Pokemon.
+  extWeakness extResistance extRetreatCost lowPrice midPrice highPrice
+1         Gx2          None              3   142.03   274.12   1521.62
+  marketPrice directLowPrice subTypeName
+1      176.66             NA    Holofoil
+                                                                                    extAttack2
+1 [WWW] Splash Bomb (120) \n&lt;br&gt;Flip a coin.  If tails, this Pokemon does 30 damage to itself.</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>  <span class="co">#the most expensive card in the set on average is Blastoise EX (142 Full Art) and it has the following </span></span>
+<span id="cb7-2"><a href="#cb7-2"></a>  <span class="co">#interesting attributes: extRarity = Ultra Rare, extHP = 180, extStage = Basic, extRetreatCost = 3</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a>  </span>
+<span id="cb7-4"><a href="#cb7-4"></a><span class="co">#now that I have the attributes of one of the most highly valued cards I will look at the attributes relationship to price!</span></span>
+<span id="cb7-5"><a href="#cb7-5"></a></span>
+<span id="cb7-6"><a href="#cb7-6"></a><span class="co">#first looking at market extHP and its relationship to price its clear that there is a positive relationship between price and the cardsHP</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a><span class="fu">ggplot</span>(xy_base, <span class="fu">aes</span>(<span class="at">x =</span> extHP, <span class="at">y =</span> marketPrice)) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9"></a>  <span class="fu">geom_smooth</span>() <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a><span class="fu">ggplot</span>(xy_base, <span class="fu">aes</span>(<span class="at">x =</span> extHP, <span class="at">y =</span> highPrice)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3"></a>  <span class="fu">geom_smooth</span>() <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a>  <span class="co">#the outlier here at 8000 dollars is interesting however when I looked into it using the code below I found that</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a>  <span class="co">#this must be some kind of mistake because its a common card with a market price similar to its low price.</span></span>
+<span id="cb9-3"><a href="#cb9-3"></a>  xy_base <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(highPrice)) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5"></a>    <span class="fu">select</span>(name, extRarity, highPrice, lowPrice, marketPrice) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6"></a>    <span class="fu">head</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>        name extRarity highPrice lowPrice marketPrice
+1 Inkay (74)  Uncommon      8000      0.5        1.06</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="co">#its of interest to know if the outliers in price are of a certain rarity so I will now change the graphs for this eda to separate based upon rarity!</span></span>
+<span id="cb11-2"><a href="#cb11-2"></a></span>
+<span id="cb11-3"><a href="#cb11-3"></a><span class="fu">ggplot</span>(xy_base, <span class="fu">aes</span>(<span class="at">x =</span> extHP, <span class="at">y =</span> marketPrice)) <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> extRarity)) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5"></a>  <span class="fu">geom_smooth</span>(<span class="at">colour =</span> <span class="st">"grey"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-2-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;theme&gt; List of 144
+ $ line                            : &lt;ggplot2::element_line&gt;
+  ..@ colour       : chr "black"
+  ..@ linewidth    : num 0.5
+  ..@ linetype     : num 1
+  ..@ lineend      : chr "butt"
+  ..@ linejoin     : chr "round"
+  ..@ arrow        : logi FALSE
+  ..@ arrow.fill   : chr "black"
+  ..@ inherit.blank: logi TRUE
+ $ rect                            : &lt;ggplot2::element_rect&gt;
+  ..@ fill         : chr "white"
+  ..@ colour       : chr "black"
+  ..@ linewidth    : num 0.5
+  ..@ linetype     : num 1
+  ..@ linejoin     : chr "round"
+  ..@ inherit.blank: logi TRUE
+ $ text                            : &lt;ggplot2::element_text&gt;
+  ..@ family       : chr ""
+  ..@ face         : chr "plain"
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : chr "black"
+  ..@ size         : num 11
+  ..@ hjust        : num 0.5
+  ..@ vjust        : num 0.5
+  ..@ angle        : num 0
+  ..@ lineheight   : num 0.9
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 0 0 0
+  ..@ debug        : logi FALSE
+  ..@ inherit.blank: logi TRUE
+ $ title                           : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : NULL
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ point                           : &lt;ggplot2::element_point&gt;
+  ..@ colour       : chr "black"
+  ..@ shape        : num 19
+  ..@ size         : num 1.5
+  ..@ fill         : chr "white"
+  ..@ stroke       : num 0.5
+  ..@ inherit.blank: logi TRUE
+ $ polygon                         : &lt;ggplot2::element_polygon&gt;
+  ..@ fill         : chr "white"
+  ..@ colour       : chr "black"
+  ..@ linewidth    : num 0.5
+  ..@ linetype     : num 1
+  ..@ linejoin     : chr "round"
+  ..@ inherit.blank: logi TRUE
+ $ geom                            : &lt;ggplot2::element_geom&gt;
+  ..@ ink        : chr "black"
+  ..@ paper      : chr "white"
+  ..@ accent     : chr "#3366FF"
+  ..@ linewidth  : num 0.5
+  ..@ borderwidth: num 0.5
+  ..@ linetype   : int 1
+  ..@ bordertype : int 1
+  ..@ family     : chr ""
+  ..@ fontsize   : num 3.87
+  ..@ pointsize  : num 1.5
+  ..@ pointshape : num 19
+  ..@ colour     : NULL
+  ..@ fill       : NULL
+ $ spacing                         : 'simpleUnit' num 5.5points
+  ..- attr(*, "unit")= int 8
+ $ margins                         : &lt;ggplot2::margin&gt; num [1:4] 5.5 5.5 5.5 5.5
+ $ aspect.ratio                    : NULL
+ $ axis.title                      : NULL
+ $ axis.title.x                    : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : num 1
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 2.75 0 0 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.title.x.top                : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : num 0
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 0 2.75 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.title.x.bottom             : NULL
+ $ axis.title.y                    : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : num 1
+  ..@ angle        : num 90
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 2.75 0 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.title.y.left               : NULL
+ $ axis.title.y.right              : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : num 1
+  ..@ angle        : num -90
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 0 0 2.75
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text                       : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : chr "#4D4D4DFF"
+  ..@ size         : 'rel' num 0.8
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : NULL
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.x                     : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : num 1
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 2.2 0 0 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.x.top                 : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 0 4.95 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.x.bottom              : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 4.95 0 0 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.y                     : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : num 1
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 2.2 0 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.y.left                : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 4.95 0 0
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.y.right               : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 0 0 4.95
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.text.theta                 : NULL
+ $ axis.text.r                     : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : num 0.5
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : &lt;ggplot2::margin&gt; num [1:4] 0 2.2 0 2.2
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ axis.ticks                      : &lt;ggplot2::element_blank&gt;
+ $ axis.ticks.x                    : NULL
+ $ axis.ticks.x.top                : NULL
+ $ axis.ticks.x.bottom             : NULL
+ $ axis.ticks.y                    : NULL
+ $ axis.ticks.y.left               : NULL
+ $ axis.ticks.y.right              : NULL
+ $ axis.ticks.theta                : NULL
+ $ axis.ticks.r                    : NULL
+ $ axis.minor.ticks.x.top          : NULL
+ $ axis.minor.ticks.x.bottom       : NULL
+ $ axis.minor.ticks.y.left         : NULL
+ $ axis.minor.ticks.y.right        : NULL
+ $ axis.minor.ticks.theta          : NULL
+ $ axis.minor.ticks.r              : NULL
+ $ axis.ticks.length               : 'rel' num 0.5
+ $ axis.ticks.length.x             : NULL
+ $ axis.ticks.length.x.top         : NULL
+ $ axis.ticks.length.x.bottom      : NULL
+ $ axis.ticks.length.y             : NULL
+ $ axis.ticks.length.y.left        : NULL
+ $ axis.ticks.length.y.right       : NULL
+ $ axis.ticks.length.theta         : NULL
+ $ axis.ticks.length.r             : NULL
+ $ axis.minor.ticks.length         : 'rel' num 0.75
+ $ axis.minor.ticks.length.x       : NULL
+ $ axis.minor.ticks.length.x.top   : NULL
+ $ axis.minor.ticks.length.x.bottom: NULL
+ $ axis.minor.ticks.length.y       : NULL
+ $ axis.minor.ticks.length.y.left  : NULL
+ $ axis.minor.ticks.length.y.right : NULL
+ $ axis.minor.ticks.length.theta   : NULL
+ $ axis.minor.ticks.length.r       : NULL
+ $ axis.line                       : &lt;ggplot2::element_blank&gt;
+ $ axis.line.x                     : NULL
+ $ axis.line.x.top                 : NULL
+ $ axis.line.x.bottom              : NULL
+ $ axis.line.y                     : NULL
+ $ axis.line.y.left                : NULL
+ $ axis.line.y.right               : NULL
+ $ axis.line.theta                 : NULL
+ $ axis.line.r                     : NULL
+ $ legend.background               : &lt;ggplot2::element_blank&gt;
+ $ legend.margin                   : NULL
+ $ legend.spacing                  : 'rel' num 2
+ $ legend.spacing.x                : NULL
+ $ legend.spacing.y                : NULL
+ $ legend.key                      : &lt;ggplot2::element_blank&gt;
+ $ legend.key.size                 : 'simpleUnit' num 1.2lines
+  ..- attr(*, "unit")= int 3
+ $ legend.key.height               : NULL
+ $ legend.key.width                : NULL
+ $ legend.key.spacing              : NULL
+ $ legend.key.spacing.x            : NULL
+ $ legend.key.spacing.y            : NULL
+ $ legend.key.justification        : NULL
+ $ legend.frame                    : NULL
+ $ legend.ticks                    : NULL
+ $ legend.ticks.length             : 'rel' num 0.2
+ $ legend.axis.line                : NULL
+ $ legend.text                     : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : 'rel' num 0.8
+  ..@ hjust        : NULL
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : NULL
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ legend.text.position            : NULL
+ $ legend.title                    : &lt;ggplot2::element_text&gt;
+  ..@ family       : NULL
+  ..@ face         : NULL
+  ..@ italic       : chr NA
+  ..@ fontweight   : num NA
+  ..@ fontwidth    : num NA
+  ..@ colour       : NULL
+  ..@ size         : NULL
+  ..@ hjust        : num 0
+  ..@ vjust        : NULL
+  ..@ angle        : NULL
+  ..@ lineheight   : NULL
+  ..@ margin       : NULL
+  ..@ debug        : NULL
+  ..@ inherit.blank: logi TRUE
+ $ legend.title.position           : NULL
+ $ legend.position                 : chr "right"
+ $ legend.position.inside          : NULL
+ $ legend.direction                : NULL
+ $ legend.byrow                    : NULL
+ $ legend.justification            : chr "center"
+ $ legend.justification.top        : NULL
+ $ legend.justification.bottom     : NULL
+ $ legend.justification.left       : NULL
+ $ legend.justification.right      : NULL
+ $ legend.justification.inside     : NULL
+  [list output truncated]
+ @ complete: logi TRUE
+ @ validate: logi TRUE</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a><span class="co">#from this graph I can see that the majority of high outliers from the relationship are ultra rare cards which in </span></span>
+<span id="cb14-2"><a href="#cb14-2"></a><span class="co">#the xy base set means EX cards</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a><span class="co">#now looking at the variables (extStage = Basic, extRetreatCost = 3) and their relationship to marketPrice</span></span>
+<span id="cb15-2"><a href="#cb15-2"></a></span>
+<span id="cb15-3"><a href="#cb15-3"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marketPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb15-6"><a href="#cb15-6"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; market price"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="co">#what this shows me is that the market price distribution is similar when looking across pokemon card prices and that the majority of cards are worth next to nothing</span></span>
+<span id="cb16-2"><a href="#cb16-2"></a>  </span>
+<span id="cb16-3"><a href="#cb16-3"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4"></a>  <span class="fu">filter</span>(marketPrice <span class="sc">&gt;=</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marketPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; market price filtering out cards with MP &lt; $1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-3-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a><span class="co">#when taking out the carsds that are the very cheapest in price the graph becomes more interesting with the card prices being still similar with the exception of trainer cards(supporter, tool, item) which have a narrow price distribution</span></span>
+<span id="cb17-2"><a href="#cb17-2"></a></span>
+<span id="cb17-3"><a href="#cb17-3"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4"></a>  <span class="fu">filter</span>(marketPrice <span class="sc">&gt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marketPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; market price filtering out cards with MP &lt; $5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-3-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2"></a>  <span class="fu">filter</span>(marketPrice <span class="sc">&gt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> highPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb18-5"><a href="#cb18-5"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; high price filtering out cards with MP &lt; $5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="eda-member3_files/figure-html/unnamed-chunk-3-4.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a><span class="co">#having removed the cards with low values we can see that basics and mega pokemon are the only two stages of pokemon that carry any possibility of high values. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 
 
 <!-- -->
@@ -920,8 +1539,8 @@ cookieconsent.run({
   </script>
 <nav class="page-navigation column-page-right">
   <div class="nav-page nav-page-previous">
-      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="Member 2 First Name &amp; Last Name Initial">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Member 2 First Name &amp; Last Name Initial</span></span>
+      <a href="../eda/eda-member2.html" class="pagination-link" aria-label="EDA for Pokemon TCG sets: EX Dragon Frontiers (2006) vs. Prismatic Evolutions (2025).">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">EDA for Pokemon TCG sets: EX Dragon Frontiers (2006) vs.&nbsp;Prismatic Evolutions (2025).</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -930,11 +1549,119 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="an">title:</span><span class="co"> "Member 3 First Name &amp; Last Name Initial"</span></span>
-<span id="cb1-3"><a href="#cb1-3"></a><span class="co">---</span></span>
-<span id="cb1-4"><a href="#cb1-4"></a></span>
-<span id="cb1-5"><a href="#cb1-5"></a>Your exploratory data analysis of the team datasets go here.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1"></a><span class="co">---</span></span>
+<span id="cb20-2"><a href="#cb20-2"></a><span class="an">title:</span><span class="co"> "ELI STOTTRUP EDA GROUP MEMBER3"</span></span>
+<span id="cb20-3"><a href="#cb20-3"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb20-4"><a href="#cb20-4"></a><span class="co">---</span></span>
+<span id="cb20-5"><a href="#cb20-5"></a></span>
+<span id="cb20-6"><a href="#cb20-6"></a></span>
+<span id="cb20-7"><a href="#cb20-7"></a></span>
+<span id="cb20-8"><a href="#cb20-8"></a>Exploratory Data analysis of price distribution across pokemon cards using a dataset of the XY Base set.</span>
+<span id="cb20-9"><a href="#cb20-9"></a></span>
+<span id="cb20-12"><a href="#cb20-12"></a><span class="in">```{r}</span></span>
+<span id="cb20-13"><a href="#cb20-13"></a><span class="co">#first I am going to generally visualize the data using summarytools and dataExplorer</span></span>
+<span id="cb20-14"><a href="#cb20-14"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb20-15"><a href="#cb20-15"></a><span class="fu">library</span>(DataExplorer)</span>
+<span id="cb20-16"><a href="#cb20-16"></a><span class="fu">library</span>(summarytools)</span>
+<span id="cb20-17"><a href="#cb20-17"></a></span>
+<span id="cb20-18"><a href="#cb20-18"></a>xy_base <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"XYBaseSetProductsAndPrices.csv"</span>)</span>
+<span id="cb20-19"><a href="#cb20-19"></a></span>
+<span id="cb20-20"><a href="#cb20-20"></a>xy_base <span class="ot">&lt;-</span> xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-21"><a href="#cb20-21"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(extHP))</span>
+<span id="cb20-22"><a href="#cb20-22"></a></span>
+<span id="cb20-23"><a href="#cb20-23"></a><span class="fu">plot_density</span>(xy_base)</span>
+<span id="cb20-24"><a href="#cb20-24"></a></span>
+<span id="cb20-25"><a href="#cb20-25"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-26"><a href="#cb20-26"></a>  <span class="fu">dfSummary</span>(</span>
+<span id="cb20-27"><a href="#cb20-27"></a>    <span class="at">graph.col =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb20-28"><a href="#cb20-28"></a>    <span class="at">style =</span> <span class="st">"grid"</span></span>
+<span id="cb20-29"><a href="#cb20-29"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-30"><a href="#cb20-30"></a>  <span class="fu">stview</span>()</span>
+<span id="cb20-31"><a href="#cb20-31"></a><span class="in">```</span></span>
+<span id="cb20-32"><a href="#cb20-32"></a></span>
+<span id="cb20-33"><a href="#cb20-33"></a>#looking at the density plots provided prices of the individual pokemon are all very skewed to the left meaning that the majority of the cards within any given set are worth very little. However high prices are able to reach thousands of dollars I am intrigued to see what the makes these cards so much more valuable in comparison. </span>
+<span id="cb20-34"><a href="#cb20-34"></a></span>
+<span id="cb20-35"><a href="#cb20-35"></a></span>
+<span id="cb20-38"><a href="#cb20-38"></a><span class="in">```{r}</span></span>
+<span id="cb20-39"><a href="#cb20-39"></a><span class="co">#to explore this relationship I am going to look at certain variables to see its relationship with price.</span></span>
+<span id="cb20-40"><a href="#cb20-40"></a></span>
+<span id="cb20-41"><a href="#cb20-41"></a><span class="co">#here I am looking at the relationship between market price and the pokemon card type. Here I can see that there is an outlier of a card that is pressing up the average value of water cards. </span></span>
+<span id="cb20-42"><a href="#cb20-42"></a><span class="fu">stby</span>(</span>
+<span id="cb20-43"><a href="#cb20-43"></a>  <span class="at">data =</span> xy_base<span class="sc">$</span>marketPrice, </span>
+<span id="cb20-44"><a href="#cb20-44"></a>  <span class="at">INDICES =</span> xy_base<span class="sc">$</span>extCardType, </span>
+<span id="cb20-45"><a href="#cb20-45"></a>  <span class="at">FUN =</span> descr, </span>
+<span id="cb20-46"><a href="#cb20-46"></a>  <span class="at">stats =</span> <span class="st">"common"</span></span>
+<span id="cb20-47"><a href="#cb20-47"></a>)</span>
+<span id="cb20-48"><a href="#cb20-48"></a>  <span class="co">#exploring this high value water card further I will take the highest priced water cards to see what atributes </span></span>
+<span id="cb20-49"><a href="#cb20-49"></a>  <span class="co">#the card has and I will record them and use them to look at other high priced cards and their similarities. </span></span>
+<span id="cb20-50"><a href="#cb20-50"></a></span>
+<span id="cb20-51"><a href="#cb20-51"></a>  xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-52"><a href="#cb20-52"></a>    <span class="fu">filter</span>(extCardType <span class="sc">==</span> <span class="st">"Water"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-53"><a href="#cb20-53"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(marketPrice)) <span class="sc">|&gt;</span></span>
+<span id="cb20-54"><a href="#cb20-54"></a>    <span class="fu">head</span>(<span class="dv">1</span>)</span>
+<span id="cb20-55"><a href="#cb20-55"></a>  <span class="co">#the most expensive card in the set on average is Blastoise EX (142 Full Art) and it has the following </span></span>
+<span id="cb20-56"><a href="#cb20-56"></a>  <span class="co">#interesting attributes: extRarity = Ultra Rare, extHP = 180, extStage = Basic, extRetreatCost = 3</span></span>
+<span id="cb20-57"><a href="#cb20-57"></a>  </span>
+<span id="cb20-58"><a href="#cb20-58"></a><span class="co">#now that I have the attributes of one of the most highly valued cards I will look at the attributes relationship to price!</span></span>
+<span id="cb20-59"><a href="#cb20-59"></a></span>
+<span id="cb20-60"><a href="#cb20-60"></a><span class="co">#first looking at market extHP and its relationship to price its clear that there is a positive relationship between price and the cardsHP</span></span>
+<span id="cb20-61"><a href="#cb20-61"></a><span class="fu">ggplot</span>(xy_base, <span class="fu">aes</span>(<span class="at">x =</span> extHP, <span class="at">y =</span> marketPrice)) <span class="sc">+</span></span>
+<span id="cb20-62"><a href="#cb20-62"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb20-63"><a href="#cb20-63"></a>  <span class="fu">geom_smooth</span>() <span class="sc">+</span></span>
+<span id="cb20-64"><a href="#cb20-64"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb20-65"><a href="#cb20-65"></a><span class="fu">ggplot</span>(xy_base, <span class="fu">aes</span>(<span class="at">x =</span> extHP, <span class="at">y =</span> highPrice)) <span class="sc">+</span></span>
+<span id="cb20-66"><a href="#cb20-66"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb20-67"><a href="#cb20-67"></a>  <span class="fu">geom_smooth</span>() <span class="sc">+</span></span>
+<span id="cb20-68"><a href="#cb20-68"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb20-69"><a href="#cb20-69"></a></span>
+<span id="cb20-70"><a href="#cb20-70"></a>  <span class="co">#the outlier here at 8000 dollars is interesting however when I looked into it using the code below I found that</span></span>
+<span id="cb20-71"><a href="#cb20-71"></a>  <span class="co">#this must be some kind of mistake because its a common card with a market price similar to its low price.</span></span>
+<span id="cb20-72"><a href="#cb20-72"></a>  xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-73"><a href="#cb20-73"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(highPrice)) <span class="sc">|&gt;</span></span>
+<span id="cb20-74"><a href="#cb20-74"></a>    <span class="fu">select</span>(name, extRarity, highPrice, lowPrice, marketPrice) <span class="sc">|&gt;</span></span>
+<span id="cb20-75"><a href="#cb20-75"></a>    <span class="fu">head</span>(<span class="dv">1</span>)</span>
+<span id="cb20-76"><a href="#cb20-76"></a></span>
+<span id="cb20-77"><a href="#cb20-77"></a></span>
+<span id="cb20-78"><a href="#cb20-78"></a><span class="co">#its of interest to know if the outliers in price are of a certain rarity so I will now change the graphs for this eda to separate based upon rarity!</span></span>
+<span id="cb20-79"><a href="#cb20-79"></a></span>
+<span id="cb20-80"><a href="#cb20-80"></a><span class="fu">ggplot</span>(xy_base, <span class="fu">aes</span>(<span class="at">x =</span> extHP, <span class="at">y =</span> marketPrice)) <span class="sc">+</span></span>
+<span id="cb20-81"><a href="#cb20-81"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> extRarity)) <span class="sc">+</span></span>
+<span id="cb20-82"><a href="#cb20-82"></a>  <span class="fu">geom_smooth</span>(<span class="at">colour =</span> <span class="st">"grey"</span>)</span>
+<span id="cb20-83"><a href="#cb20-83"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb20-84"><a href="#cb20-84"></a>  </span>
+<span id="cb20-85"><a href="#cb20-85"></a><span class="co">#from this graph I can see that the majority of high outliers from the relationship are ultra rare cards which in </span></span>
+<span id="cb20-86"><a href="#cb20-86"></a><span class="co">#the xy base set means EX cards</span></span>
+<span id="cb20-87"><a href="#cb20-87"></a><span class="in">```</span></span>
+<span id="cb20-90"><a href="#cb20-90"></a><span class="in">```{r}</span></span>
+<span id="cb20-91"><a href="#cb20-91"></a><span class="co">#now looking at the variables (extStage = Basic, extRetreatCost = 3) and their relationship to marketPrice</span></span>
+<span id="cb20-92"><a href="#cb20-92"></a></span>
+<span id="cb20-93"><a href="#cb20-93"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-94"><a href="#cb20-94"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marketPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb20-95"><a href="#cb20-95"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb20-96"><a href="#cb20-96"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; market price"</span>)</span>
+<span id="cb20-97"><a href="#cb20-97"></a><span class="co">#what this shows me is that the market price distribution is similar when looking across pokemon card prices and that the majority of cards are worth next to nothing</span></span>
+<span id="cb20-98"><a href="#cb20-98"></a>  </span>
+<span id="cb20-99"><a href="#cb20-99"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-100"><a href="#cb20-100"></a>  <span class="fu">filter</span>(marketPrice <span class="sc">&gt;=</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-101"><a href="#cb20-101"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marketPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb20-102"><a href="#cb20-102"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb20-103"><a href="#cb20-103"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; market price filtering out cards with MP &lt; $1"</span>)</span>
+<span id="cb20-104"><a href="#cb20-104"></a><span class="co">#when taking out the carsds that are the very cheapest in price the graph becomes more interesting with the card prices being still similar with the exception of trainer cards(supporter, tool, item) which have a narrow price distribution</span></span>
+<span id="cb20-105"><a href="#cb20-105"></a></span>
+<span id="cb20-106"><a href="#cb20-106"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-107"><a href="#cb20-107"></a>  <span class="fu">filter</span>(marketPrice <span class="sc">&gt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-108"><a href="#cb20-108"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> marketPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb20-109"><a href="#cb20-109"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb20-110"><a href="#cb20-110"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; market price filtering out cards with MP &lt; $5"</span>)</span>
+<span id="cb20-111"><a href="#cb20-111"></a>xy_base <span class="sc">|&gt;</span></span>
+<span id="cb20-112"><a href="#cb20-112"></a>  <span class="fu">filter</span>(marketPrice <span class="sc">&gt;=</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-113"><a href="#cb20-113"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> highPrice, <span class="at">fill =</span> extStage)) <span class="sc">+</span></span>
+<span id="cb20-114"><a href="#cb20-114"></a>    <span class="fu">geom_density</span>() <span class="sc">+</span></span>
+<span id="cb20-115"><a href="#cb20-115"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"extStage &amp; high price filtering out cards with MP &lt; $5"</span>)</span>
+<span id="cb20-116"><a href="#cb20-116"></a></span>
+<span id="cb20-117"><a href="#cb20-117"></a><span class="co">#having removed the cards with low values we can see that basics and mega pokemon are the only two stages of pokemon that carry any possibility of high values. </span></span>
+<span id="cb20-118"><a href="#cb20-118"></a><span class="in">```</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
