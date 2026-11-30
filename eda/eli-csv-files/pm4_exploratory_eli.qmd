@@ -1,0 +1,43 @@
+---
+title: "pm4_exploratory_eli"
+format: html
+---
+
+```{r}
+library(tidyverse) 
+library(DataExplorer)
+library(summarytools)
+```
+
+```{r}
+xy_base <- read.csv("XYBaseSetProductsAndPrices.csv")
+
+xy_base <- xy_base |>
+  filter(!is.na(extHP))
+```
+
+
+```{r}
+xy_base |>
+  dfSummary(
+    graph.col = TRUE,
+    style = "grid"
+  ) |>
+  stview()
+```
+```{r}
+ggplot(xy_base, aes(x = extHP, y = marketPrice)) +
+  geom_point() +
+  geom_smooth() +
+  theme_minimal()
+```
+```{r}
+library(plotly)
+plot_density(xy_base)
+plot_missing(xy_base)
+plot_scatterplot(xy_base, by = "marketPrice")
+```
+
+
+
+
