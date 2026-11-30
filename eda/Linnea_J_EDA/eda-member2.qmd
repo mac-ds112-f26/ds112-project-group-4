@@ -8,6 +8,7 @@ output:
     number_sections: true
     theme: flatly
     code_folding: show
+title: "Linnea J." 
 ---
 
 # 1. Importing data --------------------------------------------
