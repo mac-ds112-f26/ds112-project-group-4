@@ -7,7 +7,7 @@ Your exploratory data analysis of the team datasets go here.
 
 ```{r}
 library(tidyverse)
-pokemon <- read.csv("/Users/ethandebrauw/Documents/GitHub/ds112/ds112-project-group-4/eda/EXCrystalGuardiansProductsAndPrices.csv")
+pokemon <- read.csv("EXCrystalGuardiansProductsAndPrices.csv")
 ```
 
 Starting my exploratory data analysis:
