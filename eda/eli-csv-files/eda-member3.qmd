@@ -1,0 +1,112 @@
+---
+title: "ELI STOTTRUP EDA GROUP MEMBER3"
+format: html
+---
+
+
+
+Exploratory Data analysis of price distribution across pokemon cards using a dataset of the XY Base set.
+
+```{r}
+#first I am going to generally visualize the data using summarytools and dataExplorer
+library(tidyverse)
+library(DataExplorer)
+library(summarytools)
+
+xy_base <- read.csv("XYBaseSetProductsAndPrices.csv")
+
+xy_base <- xy_base |>
+  filter(!is.na(extHP))
+
+plot_density(xy_base)
+
+xy_base |>
+  dfSummary(
+    graph.col = TRUE,
+    style = "grid"
+  ) |>
+  stview()
+```
+
+#looking at the density plots provided prices of the individual pokemon are all very skewed to the left meaning that the majority of the cards within any given set are worth very little. However high prices are able to reach thousands of dollars I am intrigued to see what the makes these cards so much more valuable in comparison. 
+
+
+```{r}
+#to explore this relationship I am going to look at certain variables to see its relationship with price.
+
+#here I am looking at the relationship between market price and the pokemon card type. Here I can see that there is an outlier of a card that is pressing up the average value of water cards. 
+stby(
+  data = xy_base$marketPrice, 
+  INDICES = xy_base$extCardType, 
+  FUN = descr, 
+  stats = "common"
+)
+  #exploring this high value water card further I will take the highest priced water cards to see what atributes 
+  #the card has and I will record them and use them to look at other high priced cards and their similarities. 
+
+  xy_base |>
+    filter(extCardType == "Water") |>
+    arrange(desc(marketPrice)) |>
+    head(1)
+  #the most expensive card in the set on average is Blastoise EX (142 Full Art) and it has the following 
+  #interesting attributes: extRarity = Ultra Rare, extHP = 180, extStage = Basic, extRetreatCost = 3
+  
+#now that I have the attributes of one of the most highly valued cards I will look at the attributes relationship to price!
+
+#first looking at market extHP and its relationship to price its clear that there is a positive relationship between price and the cardsHP
+ggplot(xy_base, aes(x = extHP, y = marketPrice)) +
+  geom_point() +
+  geom_smooth() +
+  theme_minimal()
+ggplot(xy_base, aes(x = extHP, y = highPrice)) +
+  geom_point() +
+  geom_smooth() +
+  theme_minimal()
+
+  #the outlier here at 8000 dollars is interesting however when I looked into it using the code below I found that
+  #this must be some kind of mistake because its a common card with a market price similar to its low price.
+  xy_base |>
+    arrange(desc(highPrice)) |>
+    select(name, extRarity, highPrice, lowPrice, marketPrice) |>
+    head(1)
+
+
+#its of interest to know if the outliers in price are of a certain rarity so I will now change the graphs for this eda to separate based upon rarity!
+
+ggplot(xy_base, aes(x = extHP, y = marketPrice)) +
+  geom_point(aes(colour = extRarity)) +
+  geom_smooth(colour = "grey")
+  theme_minimal()
+  
+#from this graph I can see that the majority of high outliers from the relationship are ultra rare cards which in 
+#the xy base set means EX cards
+```
+```{r}
+#now looking at the variables (extStage = Basic, extRetreatCost = 3) and their relationship to marketPrice
+
+xy_base |>
+  ggplot(aes(x = marketPrice, fill = extStage)) +
+    geom_density() +
+    labs(title = "extStage & market price")
+#what this shows me is that the market price distribution is similar when looking across pokemon card prices and that the majority of cards are worth next to nothing
+  
+xy_base |>
+  filter(marketPrice >= 1) |>
+  ggplot(aes(x = marketPrice, fill = extStage)) +
+    geom_density() +
+    labs(title = "extStage & market price filtering out cards with MP < $1")
+#when taking out the carsds that are the very cheapest in price the graph becomes more interesting with the card prices being still similar with the exception of trainer cards(supporter, tool, item) which have a narrow price distribution
+
+xy_base |>
+  filter(marketPrice >= 5) |>
+  ggplot(aes(x = marketPrice, fill = extStage)) +
+    geom_density() +
+    labs(title = "extStage & market price filtering out cards with MP < $5")
+xy_base |>
+  filter(marketPrice >= 5) |>
+  ggplot(aes(x = highPrice, fill = extStage)) +
+    geom_density() +
+    labs(title = "extStage & high price filtering out cards with MP < $5")
+
+#having removed the cards with low values we can see that basics and mega pokemon are the only two stages of pokemon that carry any possibility of high values. 
+```
