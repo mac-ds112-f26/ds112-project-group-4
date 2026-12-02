@@ -7,7 +7,7 @@ Your exploratory data analysis of the team datasets go here.
 
 ```{r}
 library(tidyverse)
-pokemon <- read.csv("/Users/ethandebrauw/Documents/GitHub/ds112/ds112-project-group-4/eda/EXCrystalGuardiansProductsAndPrices.csv")
+pokemons <- read.csv("/Users/ethandebrauw/Documents/GitHub/ds112/ds112-project-group-4/eda/EXCrystalGuardiansProductsAndPrices.csv")
 ```
 
 Starting my exploratory data analysis:
@@ -15,20 +15,20 @@ Starting my exploratory data analysis:
 > I want to get a feel for how prices are distributed before I start exploring potential causes. So here, I'm going to make histograms of three variables: lowPrice, midPrice, and highPrice. My research question is: how are prices distributed across the range of pokemon in the dataset? 
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = lowPrice)) +
-  geom_histogram()
+  geom_density()
 ```
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = midPrice)) +
-  geom_histogram()
+  geom_density()
 ```
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = highPrice)) +
-  geom_histogram()
+  geom_density()
 ```
 
 > The data is clearly skewed very heavily towards a few select cards that have much higher valuations than all of the other cards. That being said, for many cards, there seems to be a boost for the price max, indicating that several pokemon cards of high quality can have high prices. These visualizations are limited though, they don't show the nuances within price ranges, partially because of how skewed the data is, which is worth keeping in mind if it can be rectified in future visualizations.
@@ -41,10 +41,10 @@ library(arsenal)
 library(DataExplorer)
 ```
 ```{r}
-plot_intro(pokemon)
+plot_intro(pokemons)
 ```
 ```{r}
-pokemon %>%
+pokemons %>%
   tableby( ~ ., data = .) %>%
   summary()
 ```
@@ -52,7 +52,7 @@ pokemon %>%
 Little bit too much going on there, so let's try a different iteration:
 
 ```{r}
-pokemon %>%
+pokemons %>%
   tableby(highPrice ~ ., data = .) %>%
   summary()
 ```
@@ -62,7 +62,7 @@ Honestly resembles a more confusing version of the data we already had. What if 
 > I want to understand and compare lowPrice, midPrice, and highPrice. To that end, my research question is: Are lowPrice, midPrice, and highPrice connected?
 
 ```{r}
-pokemon |>
+pokemons |>
   pivot_longer(cols = c(lowPrice, midPrice, highPrice), 
                names_to = "price_category",
                values_to = "price") |>
@@ -73,20 +73,20 @@ pokemon |>
 > Every visualization of this dataset is extremely limited, because of these outliers that skew the graphs and make it impossible to see the differences at each level. Given that isn't an option, seeing if there is a correlation between prices seems useful.
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = lowPrice, y = highPrice)) +
   geom_point() +
   geom_smooth(method = "lm")
 ```
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = midPrice, y = highPrice)) +
   geom_point() +
   geom_smooth(method = "lm")
 ```
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = lowPrice, y = midPrice)) +
   geom_point() +
   geom_smooth(method = "lm")
@@ -103,7 +103,7 @@ Trying to predict highPrice with other variables:
 Bar chart to give a feel for how many of each rarity there are:
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = extRarity)) +
   geom_bar()
 ```
@@ -111,7 +111,7 @@ pokemon |>
 Now taking that data, how does this map with price?
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = highPrice)) +
   geom_boxplot() +
   facet_wrap(~extRarity)
@@ -127,14 +127,14 @@ Let's try extCardType next.
 Same process:
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = extCardType)) +
   geom_bar() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
 ```{r}
-pokemon |>
+pokemons |>
   ggplot(aes(x = highPrice)) +
   geom_boxplot() +
   facet_wrap(~extCardType) +
