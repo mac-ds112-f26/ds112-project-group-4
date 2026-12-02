@@ -1,0 +1,58 @@
+---
+title: "New Dataset Construction"
+format: html
+---
+```{r}
+library(tidyverse)
+library(DataExplorer)
+library(summarytools)
+
+#• Grass (covers Grass and Bug video game types)
+#• Fire
+#• Water (covers Water and Ice video game types)
+#• Lightning
+#• Psychic (covers Psychic, Ghost, and Poison video game types)
+#• Fighting (covers Fighting, Rock, and Ground video game types)
+#• Darkness
+#• Metal
+#• Dragon
+#• Fairy (retired after the Sword & Shield series, though older cards remain playable in Expanded formats)
+#• Colorless
+
+baseSet <- read.csv("BaseSetProductsAndPrices.csv")
+baseSet <- baseSet |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+
+exCrystalGuardians <- read.csv("EXCrystalGuardiansProductsAndPrices.csv")
+exCrystalGuardians <- exCrystalGuardians |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+
+exDragonFrontiers <- read.csv("EXDragonFrontiersProductsAndPrices.csv")
+exDragonFrontiers <- exDragonFrontiers |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+
+smBurningShadows <- read.csv("SM-BurningShadowsProductsAndPrices.csv")
+smBurningShadows <- smBurningShadows |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+
+svPrismaticEvolutions <- read.csv("SVPrismaticEvolutionsProductsAndPrices.csv")
+svPrismaticEvolutions <- svPrismaticEvolutions |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+
+xyBase <- read.csv("XYBaseSetProductsAndPrices.csv")
+xyBase <- xyBase |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+```
+
+```{r}
+#combined_df <- bind_rows(df1, df2, df3, df4, df5, df6)
+completePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDragonFrontiers, smBurningShadows, svPrismaticEvolutions, xyBase) |>
+  select(-extUPC)
+```
+
