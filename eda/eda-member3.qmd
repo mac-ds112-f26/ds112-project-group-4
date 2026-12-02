@@ -82,7 +82,7 @@ ggplot(xy_base, aes(x = extHP, y = marketPrice)) +
 #the xy base set means EX cards
 ```
 ```{r}
-#now looking at the variables (extStage = Basic, extRetreatCost = 3) and their relationship to marketPrice
+#now looking at the extStage variable and its relationship to marketPrice
 
 xy_base |>
   ggplot(aes(x = marketPrice, fill = extStage)) +
@@ -99,14 +99,96 @@ xy_base |>
 
 xy_base |>
   filter(marketPrice >= 5) |>
-  ggplot(aes(x = marketPrice, fill = extStage)) +
+  ggplot(aes(x = marketPrice, fill = extStage, alpha = .3)) +
     geom_density() +
     labs(title = "extStage & market price filtering out cards with MP < $5")
 xy_base |>
   filter(marketPrice >= 5) |>
-  ggplot(aes(x = highPrice, fill = extStage)) +
+  ggplot(aes(x = highPrice, fill = extStage, alpha = .3)) +
     geom_density() +
     labs(title = "extStage & high price filtering out cards with MP < $5")
 
 #having removed the cards with low values we can see that basics and mega pokemon are the only two stages of pokemon that carry any possibility of high values. 
+```
+
+
+#I AM NOW LOOKING AT BASE SET THAT WILL BE USED TO CREATE A LARGER DATASET WITH 6 SEPARATE TIMESTAMPS
+```{r}
+base <- read.csv("BaseSetProductsAndPrices.csv")
+
+base <- base |>
+  filter(!is.na(extHP))
+
+plot_density(xy_base)
+
+xy_base |>
+  dfSummary(
+    graph.col = TRUE,
+    style = "grid"
+  ) |>
+  stview()
+
+#looking at the density plots here I can see that the prices are still skewed far to the left and it follows a similar distribution however the high prices extend much much further than that of xy_base. I am going to look and see how these cards look when compared with other variables. 
+
+```
+
+```{r}
+#exploring relationship I am going to look at certain variables to see its relationship with price.
+
+#here I am looking at the relationship between market price and the pokemon card type. Here I can see that there is an outlier of a card that is pressing up the average value of water cards. 
+stby(
+  data = base$marketPrice, 
+  INDICES = base$extCardType, 
+  FUN = descr, 
+  stats = "common"
+)
+  #exploring this high value water card further I will take the highest priced water cards to see what atributes 
+  #the card has and I will record them and use them to look at other high priced cards and their similarities. 
+
+  base |>
+    filter(extCardType == "Fire") |>
+    arrange(desc(marketPrice)) |>
+    head(1)
+  
+#now that I have the attributes of one of the most highly valued cards I will look at the attributes relationship to price!
+
+#there is a positive relationship between market price and hp.
+ggplot(base, aes(x = extHP, y = marketPrice)) +
+  geom_point() +
+  geom_smooth() +
+  theme_minimal()
+ggplot(base, aes(x = extHP, y = highPrice)) +
+  geom_point() +
+  geom_smooth() +
+  theme_minimal()
+
+#its of interest to know if the outliers in price are of a certain rarity so I will now change the graphs for this eda to separate based upon rarity!
+
+ggplot(base, aes(x = extHP, y = marketPrice)) +
+  geom_point(aes(colour = extRarity)) +
+  geom_smooth(colour = "grey")
+  theme_minimal()
+  
+#from this graph I can see that the majority of high outliers from the relationship are Holo Rare cards wich have some equivilance with the EX cards of the xy_base set.
+```
+
+```{r}
+#now looking at the stage of the card
+
+base |>
+  filter(marketPrice >= 5) |>
+  ggplot(aes(x = marketPrice, fill = extStage, alpha = .3)) +
+    geom_density() +
+    labs(title = "extStage & market price filtering out cards with MP < $5")
+base |>
+  filter(marketPrice >= 5) |>
+  ggplot(aes(x = highPrice, fill = extStage, alpha = .3)) +
+    geom_density() +
+    labs(title = "extStage & high price filtering out cards with MP < $5")
+
+#knowing that the majority of cards are of little to no value, I eliminated the cards with a value under $5, doing this you can see a more intersting curve than that of the XY_base set. 
+
+#the first graph (market price) shows that the distribution of stage 2 cards has two peaks one very high and one of low to moderate value. 
+
+#when looking at high price in the second graph you can see that the distribution of stage 2 pokemon cards is much more even across prices. With stage 1 & 2 pokemon cards having two more distinct peaks than in the first graph.
 ```
