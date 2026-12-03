@@ -6,6 +6,7 @@ format: html
 library(tidyverse)
 library(DataExplorer)
 library(summarytools)
+library(stringr)
 
 #• Grass (covers Grass and Bug video game types)
 #• Fire
@@ -59,6 +60,24 @@ xyBase <- xyBase |>
 ```{r}
 #combined_df <- bind_rows(df1, df2, df3, df4, df5, df6)
 completePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDragonFrontiers, smBurningShadows, svPrismaticEvolutions, xyBase) |>
-  select(-extUPC)
+  select(-extUPC) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Full Art"), 
+    "Full Art",
+    extRarity
+  )) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Secret"), 
+    "Secret",
+    extRarity
+  ))
+
+#df <- df %>%
+#  mutate(target_col = if_else(
+#    str_ends(source_col, "_suffix"), 
+#    "New Value", 
+#    target_col
+#  ))
+
 ```
 
