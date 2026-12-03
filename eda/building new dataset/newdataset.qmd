@@ -22,32 +22,38 @@ library(summarytools)
 baseSet <- read.csv("BaseSetProductsAndPrices.csv")
 baseSet <- baseSet |>
   filter(!is.na(extHP)) |>
-  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 1999)
 
 exCrystalGuardians <- read.csv("EXCrystalGuardiansProductsAndPrices.csv")
 exCrystalGuardians <- exCrystalGuardians |>
   filter(!is.na(extHP)) |>
-  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
 
 exDragonFrontiers <- read.csv("EXDragonFrontiersProductsAndPrices.csv")
 exDragonFrontiers <- exDragonFrontiers |>
   filter(!is.na(extHP)) |>
-  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
 
 smBurningShadows <- read.csv("SM-BurningShadowsProductsAndPrices.csv")
 smBurningShadows <- smBurningShadows |>
   filter(!is.na(extHP)) |>
-  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2017)
 
 svPrismaticEvolutions <- read.csv("SVPrismaticEvolutionsProductsAndPrices.csv")
 svPrismaticEvolutions <- svPrismaticEvolutions |>
   filter(!is.na(extHP)) |>
-  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2025)
 
 xyBase <- read.csv("XYBaseSetProductsAndPrices.csv")
 xyBase <- xyBase |>
   filter(!is.na(extHP)) |>
-  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass"))
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2014)
 ```
 
 ```{r}
