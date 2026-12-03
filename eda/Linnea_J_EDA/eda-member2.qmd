@@ -490,3 +490,231 @@ show_plot(
 # How does overall card print population impact the price? Modern chase cards have higher print volume than older ones due to more people investing in the hobby today.
 
 # How do PSA grades factor in? What cards are worth sending in for grading (when grading costs ~$85 per card plus shipping)?
+
+# 7. Additional Data Exploration as of December 2, 2026 -------
+```{r}
+## Pokemon species ranked by market price ----
+# Species = card name without "ex", "Star" or Ogerpon's mask prefix, so that "Tyranitar", "Tyranitar ex" and "Tyranitar Star" all count as Tyranitar.
+# Each species' value = its most valuable card (any design) in that set.
+
+# Short dollar labels: $10.5K, $1.1K, $260, $4.50
+short_dollar <- function(x) {
+  case_when(is.na(x)    ~ NA_character_,
+            round(x) >= 1e3 ~ paste0("$", formatC(x / 1e3, format = "f", digits = 1), "K"),
+            x >= 10         ~ paste0("$", formatC(x, format = "f", digits = 0)),
+            TRUE        ~ paste0("$", formatC(x, format = "f", digits = 2)))
+}
+log_breaks <- c(1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 30000)
+
+add_species <- function(df) {
+  df %>% mutate(species = card_name %>%
+                  str_remove(" (ex|Star)$") %>%
+                  str_remove("^(Teal|Hearthflame|Wellspring|Cornerstone) Mask "))
+}
+
+species_prices <- singles %>%
+  filter(product_class == "Pokemon") %>%
+  add_species() %>%
+  group_by(set, species) %>%
+  slice_max(price, n = 1, with_ties = FALSE) %>%
+  ungroup() %>%
+  transmute(set, species, top_card = name, finish, top_price = price,
+            listing_only = price_source != "market (recent sales)") %>%
+  left_join(singles %>% filter(product_class == "Pokemon") %>% add_species() %>%
+              count(set, species, name = "n_cards"),
+            by = c("set", "species")) %>%
+  mutate(in_both_sets = species %in% species[duplicated(species)]) %>%
+  arrange(desc(top_price))
+
+# Full ranking of every species in both sets 
+show_table(species_prices, "All species, highest market price first")
+write_csv(species_prices, file.path(plot_dir, "species_ranked_by_price.csv"))
+
+# Chart A: top N species across both sets, sorted by price
+top_n_species <- 25   # change to show more or fewer species
+
+species_plot_data <- species_prices %>%
+  slice_head(n = top_n_species) %>%
+  mutate(rank  = row_number(),
+         # card type of the species' top card: ex, Gold Star, or plain if regular
+         card_type = case_when(str_detect(top_card, " Star\\b") ~ " Star",
+                               str_detect(top_card, "\\bex\\b")  ~ " ex",
+                               TRUE                              ~ ""),
+         y_lab = paste0(rank, ".  ", species, card_type,
+                        if_else(in_both_sets, paste0(" (", word(set, -1), ")"), "")),
+         y_lab = fct_rev(fct_inorder(y_lab)),            # #1 at the top
+         label = paste0(short_dollar(top_price), if_else(listing_only, "*", "")))
+
+x_floor <- 10^floor(log10(min(species_plot_data$top_price)))   # common left baseline
+
+show_plot(
+  ggplot(species_plot_data, aes(top_price, y_lab)) +
+    geom_segment(aes(x = x_floor, xend = top_price, yend = y_lab, colour = set),
+                 linewidth = 1.6, alpha = .35) +
+    geom_point(aes(colour = set, shape = set), size = 3.6) +
+    geom_text(aes(label = label), hjust = -0.35, size = 3.6, colour = "grey15") +
+    scale_x_log10(breaks = log_breaks, labels = short_dollar,
+                  expand = expansion(mult = c(0, .12))) +
+    coord_cartesian(xlim = c(x_floor, NA)) +
+    scale_colour_manual(values = set_colours) +
+    scale_shape_manual(values = c("EX Dragon Frontiers" = 16, "Prismatic Evolutions" = 17)) +
+    labs(title = paste("The", top_n_species, "most valuable Pokemon species across both sets"),
+         subtitle = "Price of each species' most valuable card, highest first.\nex = Pokemon-ex card, Star = Gold Star card, no tag = regular card.\n* Charizard Star: lowest current listing (no recent sales).",
+         x = "Market price (log scale)", y = NULL, colour = NULL, shape = NULL) +
+    theme_minimal(base_size = 13) +
+    theme(legend.position = "top",
+          legend.justification = "left",
+          panel.grid.major.y = element_blank(),
+          panel.grid.minor   = element_blank(),
+          axis.text.y  = element_text(colour = "grey15", hjust = 0),
+          plot.title   = element_text(face = "bold"),
+          plot.subtitle = element_text(colour = "grey35")),
+  "10_species_ranked_by_price.png", height = max(5, 0.28 * nrow(species_plot_data) + 2))
+
+# Chart B: species that appear in BOTH sets, side by side
+shared_species <- species_prices %>%
+  filter(in_both_sets) %>%
+  group_by(species) %>%
+  mutate(species_max = max(top_price),
+         times_more  = max(top_price) / min(top_price)) %>%
+  ungroup() %>%
+  mutate(species = fct_reorder(species, species_max),
+         label   = short_dollar(top_price))
+
+show_table(shared_species %>%
+             arrange(desc(species_max), species, desc(top_price)) %>%
+             select(species, set, top_card, top_price, n_cards),
+           "Species found in both sets")
+
+ratio_labels <- shared_species %>%
+  distinct(species, species_max, times_more) %>%
+  mutate(label = paste0(round(times_more), "x more in DF"))
+
+show_plot(
+  ggplot(shared_species, aes(top_price, species)) +
+    geom_line(aes(group = species), colour = "grey80", linewidth = 2.5) +
+    geom_point(aes(colour = set, shape = set), size = 5) +
+    # price labels: Prismatic to the left of its dot, Dragon Frontiers to the right
+    geom_text(data = filter(shared_species, set == "Prismatic Evolutions"),
+              aes(label = label), hjust = 1.5, size = 3.8, colour = "grey15") +
+    geom_text(data = filter(shared_species, set == "EX Dragon Frontiers"),
+              aes(label = label), hjust = -0.45, size = 3.8, colour = "grey15") +
+    # how many times more expensive, at the far right
+    geom_text(data = ratio_labels, aes(x = Inf, y = species, label = label),
+              hjust = 1, size = 3.6, colour = "grey40", fontface = "italic") +
+    scale_x_log10(breaks = log_breaks, labels = short_dollar,
+                  expand = expansion(mult = c(.12, .45))) +
+    scale_colour_manual(values = set_colours) +
+    scale_shape_manual(values = c("EX Dragon Frontiers" = 16, "Prismatic Evolutions" = 17)) +
+    labs(title = "Prices for Pokemon in both sets",
+         subtitle = "Most valuable card of each species found in both sets (log scale)",
+         x = "Market price (log scale)", y = NULL, colour = NULL, shape = NULL) +
+    theme_minimal(base_size = 13) +
+    theme(legend.position = "top",
+          legend.justification = "left",
+          panel.grid.major.y = element_blank(),
+          panel.grid.minor   = element_blank(),
+          axis.text.y  = element_text(colour = "grey15", size = 12),
+          plot.title   = element_text(face = "bold"),
+          plot.subtitle = element_text(colour = "grey35")),
+  "11_shared_species.png", height = 4.5)
+
+## Price range of the top cards in each set ----
+
+top_n_cards <- 10
+
+top_card_ranges <- singles %>%
+  group_by(set) %>%
+  slice_max(price, n = top_n_cards, with_ties = FALSE) %>%
+  mutate(rank = row_number()) %>%
+  ungroup() %>%
+  mutate(card_label = paste0(str_remove(name, " \\(Delta Species\\)| - \\d+/\\d+$"),
+                             if_else(finish == "Reverse Holofoil", " (Rev. Holo)", "")),
+         card_label = fct_reorder(card_label, -rank),        # most valuable at top
+         market_label = if_else(is.na(marketPrice), "no recent sales",
+                                short_dollar(marketPrice)),
+         label_x = pmin(lowPrice, marketPrice, na.rm = TRUE))   # left of bar AND dot
+
+show_table(top_card_ranges %>%
+             arrange(set, desc(price)) %>%
+             select(set, name, finish, lowPrice, midPrice, highPrice, marketPrice) %>%
+             mutate(high_to_low_ratio = highPrice / lowPrice),
+           "Listing range of the top cards")
+
+show_plot(
+  ggplot(top_card_ranges, aes(y = card_label)) +
+    # range of current listings
+    geom_linerange(aes(xmin = lowPrice, xmax = highPrice, colour = set),
+                   linewidth = 6, alpha = .35) +
+    # cheapest & priciest listing ends
+    geom_point(aes(x = lowPrice,  colour = set), shape = "|", size = 5) +
+    geom_point(aes(x = highPrice, colour = set), shape = "|", size = 5) +
+    # market price (recent sales)
+    geom_point(aes(x = marketPrice, colour = set), size = 3.8, na.rm = TRUE) +
+    geom_point(aes(x = marketPrice), size = 1.4, colour = "white", na.rm = TRUE) +
+    # market price label just left of the bar
+    geom_text(aes(x = label_x, label = market_label),
+              hjust = 1.35, size = 3.5, colour = "grey15") +
+    scale_x_log10(breaks = log_breaks, labels = short_dollar,
+                  expand = expansion(mult = c(.18, .04))) +
+    scale_colour_manual(values = set_colours, guide = "none") +
+    facet_wrap(~ set, ncol = 1, scales = "free_y") +
+    labs(title = paste("How much sellers are asking for the top", top_n_cards, "cards in each set"),
+         subtitle = paste0("Shaded bar = cheapest to most expensive current listing\n",
+                           "Dot (and number) = market price, what it actually sold for recently"),
+         x = "Price (log scale)", y = NULL) +
+    theme_minimal(base_size = 13) +
+    theme(panel.grid.major.y = element_blank(),
+          panel.grid.minor   = element_blank(),
+          axis.text.y  = element_text(colour = "grey15"),
+          strip.text   = element_text(face = "bold", size = 13, hjust = 0),
+          plot.title   = element_text(face = "bold"),
+          plot.subtitle = element_text(colour = "grey35"),
+          panel.spacing.y = unit(1.2, "lines")),
+  "12_top_cards_price_range.png", height = 8.5)
+```
+
+# PSA grading - WIP
+```{r}
+graded_raw <- read_csv("psa_graded_prices_pricecharting.csv", show_col_types = FALSE)
+```
+## About the PSA data
+
+The graded prices were collected from **PriceCharting.com** card pages on
+**2 December 2026**, for the 25 most valuable singles in each set (ranked by the
+TCGplayer price in the EDA). PriceCharting estimates each price from recent
+completed sales (mostly eBay).
+
+| Column        | Meaning                                                                 |
+|---------------|-------------------------------------------------------------------------|
+| `pc_ungraded` | PriceCharting's ungraded (raw) price                                    |
+| `grade_7` … `grade_9_5` | Graded 7, 8, 9 and 9.5. **These mix grading companies** (PSA, CGC, BGS, etc…) |
+| `psa_10`      | **PSA 10 specifically** (Gem Mint)                                      |
+
+::: {.callout-warning}
+PriceCharting designates grades 7–9.5 as "any company" and doesn't provide PSA specifically. PSA Grades are the most prevalent form, and they usually sell higher than these pricepoints, so this serves as a conservative estimate. 
+:::
+
+```{r}
+glimpse(graded_raw)
+```
+
+```{r}
+graded_raw %>%
+  summarise(across(pc_ungraded:psa_10, ~ sum(is.na(.))))
+
+# no NA's thankfully !
+```
+
+```{r}
+
+graded_raw %>%
+  mutate(raw_above_9 = pc_ungraded > grade_9,
+         g7_above_8  = grade_7 > grade_8) %>%
+  group_by(set) %>%
+  summarise(cards = n(),
+            raw_worth_more_than_grade9 = sum(raw_above_9),
+            grade7_above_grade8 = sum(g7_above_8))
+
+```
+
