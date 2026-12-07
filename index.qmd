@@ -2,7 +2,15 @@
 title: "Report"
 ---
 
-Your report goes here.
+How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+
+#OUR EXPLORATORY DATA ANALYSIS 
+
+#MEASURABLE SIMPLE VARIABLES
+#   OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
+
+#INCREASING AMOUNT OF RARE CARDS BEING PRINTED
+
 
 
 ```{r}
