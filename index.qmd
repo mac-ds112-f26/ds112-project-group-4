@@ -6,14 +6,62 @@ How does rarity, nostalgia, and card design shape the economic value of Pokemon 
 
 #OUR EXPLORATORY DATA ANALYSIS 
 
-#MEASURABLE SIMPLE VARIABLES
-#   OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
+```{r}
+library(tidyverse)
+#import our data here
+```
+
+
+To explore this data and do our analysis, it is easiest to start with univariate visualizations of rarity and card design across all sets.
+
+```{r}
+# Rarity univariate
+
+# Card design univariate
+
+```
+
+We're also curious how this changed over the course of time- did certain rarities become more common, or did certain card types become rarer?
+
+```{r}
+# Rarity univariate, grouped by set/year of release
+
+# Card design univariate, grouped by set/year of release
+
+
+```
+
+Now we have a feel for how rarity and card design are distributed, and how that distribution has changed over time. What if we now relate these to our research questions: How do rarity and card design affect card price?
+
+```{r}
+# Rarity and market price bivariate
+
+# Card design and market price bivariate 
+
+```
+
+But these distributions raise more questions: how does nostalgia factor into this? Here, we quantify nostalgia with how long ago a set was released, so how does nostalgia affect these relationships between card design and price? What about the relationship between rarity and price? 
+
+```{r}
+# Multivariate visualization between rarity, market price, and time (potentially by facet wrapping around sets/year of release)
+
+# Multivariate visualization between rarity, market price and time (potentially by facet wrapping around sets/year of release)
+
+```
+
+With this many variables, our graphs are starting to get to be too busy, so let's try to isolate that nostalgia, by looking at price over the course of different sets.
+
+```{r}
+# Bivariate between set/year of release and market price
+
+
+```
+
+Now we have a solid understanding of the interaction between price, nostalgia, card design and rarity across our four sets. 
+
+#OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
+
 
 #INCREASING AMOUNT OF RARE CARDS BEING PRINTED
 
-
-
-```{r}
-# a test code chunk
-```
 
