@@ -2,6 +2,8 @@
 title: "Report"
 ---
 
+**Motivation:** Pokemon is the biggest media franchise in the world. The financial and social stakes underlying its trading card game (TCG) component have only grown more pressing as the company rounds its 30th Anniversary mark in 2026. We are interested in exploring the value and print histories of the Pokemon TCG. 
+
 **Research Question:** How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
 
 To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.
@@ -10,7 +12,10 @@ This GitHub repository uses R Studio version 4.5+. The Pokemon set data comes fr
 
 #OUR EXPLORATORY DATA ANALYSIS 
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
 library(tidyverse)
 library(DataExplorer)
 library(summarytools)
@@ -58,7 +63,9 @@ xyBase <- xyBase |>
   mutate(year = 2014)
 ```
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
 #combined_df <- bind_rows(df1, df2, df3, df4, df5, df6)
 cardDesignCompletePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDragonFrontiers, smBurningShadows, svPrismaticEvolutions, xyBase) |>
   select(-extUPC) |>
@@ -99,7 +106,9 @@ design_color <- c(
 
 To explore this data and do our analysis, it is easiest to start with univariate visualizations of rarity and card design across all sets. Understandably, most cards fall under the "common" or "uncommon" tiers - however, there are a few different high-rarity tiers that complicate this distinction. Further, card design is evenly distributed - which is curious, considering holographic foil is typically associated with high-value, rarer cards. Looking at year-by-year distribution on card design may explain this in our yearly viz. 
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
 # Card design univariate THIS MUST BE FIXED 
 cardDesignCompletePokemonDataset |>
   filter(!is.na(subTypeName)) |>
@@ -127,7 +136,10 @@ cardDesignCompletePokemonDataset |>
 
 How have rarity and design distributions changed over the course of time - did certain rarities get printed more, and did certain card designs get printed less?
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
 # Rarity univariate, grouped by set/year of release
 cardDesignCompletePokemonDataset |>
   filter(!is.na(extRarity)) |>
@@ -179,7 +191,10 @@ As suspected, fewer cards are printed without any foil effect as time goes on; t
 
 Now we have a feel for how rarity and card design are distributed, and how that distribution has changed over time. What if we now relate these to our research questions: How do rarity and card design affect card price?
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
 # Rarity and market price bivariate
 cardDesignCompletePokemonDataset |>
   filter(!is.na(marketPrice), !is.na(extRarity)) |>
@@ -222,7 +237,11 @@ Understandably, the rarer tiers are worth more; the cards appear less frequently
 
 But these distributions raise more questions: how does nostalgia factor into this? Here, we quantify nostalgia with how long ago a set was released, so how does nostalgia affect these relationships between card design and price? What about the relationship between rarity and price? 
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
+
 cardDesignCompletePokemonDataset <- cardDesignCompletePokemonDataset |>
   mutate(
     card_age = 2026 - year
@@ -283,7 +302,9 @@ cardDesignCompletePokemonDataset |>
 
 With this many variables, our graphs are starting to get to be too busy, so let's try to isolate that nostalgia, by looking at price over the course of different sets.
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
 
 # Bivariate between set/year of release and market price
 
@@ -308,7 +329,11 @@ Now we have a solid understanding of the interaction between price, nostalgia, c
 
 Pikachu has been the face of the franchise since the beginning. Let's explore its value across our datasets:
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
+
 # Every Pikachu card in our main dataset, with a readable set name
 set_names <- tribble(
   ~groupId, ~set_name,
@@ -344,7 +369,10 @@ set_names |>
 
 Pikachu appears in four of our six sets. Neither 2006 EX set (Crystal Guardians or Dragon Frontiers) includes a Pikachu card, so they appear as empty rows in the chart below.
 
-```{r}
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
 #| fig-width: 9
 #| fig-height: 5
 
@@ -417,6 +445,7 @@ The relationship isn't super clear here - maybe because the most valuable Pikach
 #OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
 
 
+
 #INCREASING AMOUNT OF RARE CARDS BEING PRINTED
 
-
+Overall, it is difficult to discern correlations between variables in a franchise that sets out to constantly diversify its products. Value is also determined through far more factors than the card design choices alone - advertisement and within-fandom trends likely also play a role. It would be interesting to merge this data with Pokemon generation data to determine the extent that a Pokemon's introduction year (what generation it was released with) impacts its value and the amount it receives new card print designs. Further, high-end card purchases often occur in cash or auctions rather than on any publicly-facing marketplace.
