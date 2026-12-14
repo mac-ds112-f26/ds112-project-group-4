@@ -2,7 +2,9 @@
 title: "Report"
 ---
 
-How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+**Research Question:** How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+
+To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below. 
 
 #OUR EXPLORATORY DATA ANALYSIS 
 
@@ -93,7 +95,7 @@ design_color <- c(
 )
 ```
 
-To explore this data and do our analysis, it is easiest to start with univariate visualizations of rarity and card design across all sets.
+To explore this data and do our analysis, it is easiest to start with univariate visualizations of rarity and card design across all sets. Understandably, most cards fall under the "common" or "uncommon" tiers - however, there are a few different high-rarity tiers that complicate this distinction. Further, card design is evenly distributed - which is curious, considering holographic foil is typically associated with high-value, rarer cards. Looking at year-by-year distribution on card design may explain this in our yearly viz. 
 
 ```{r}
 # Card design univariate THIS MUST BE FIXED 
@@ -121,7 +123,7 @@ cardDesignCompletePokemonDataset |>
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-We're also curious how this changed over the course of time- did certain rarities become more common, or did certain card types become rarer?
+How have rarity and design distributions changed over the course of time - did certain rarities get printed more, and did certain card designs get printed less?
 
 ```{r}
 # Rarity univariate, grouped by set/year of release
@@ -171,6 +173,7 @@ cardDesignCompletePokemonDataset |>
   ) +
   theme_minimal()
 ```
+As suspected, fewer cards are printed without any foil effect as time goes on; the 2025 dataset (Prismatic Evolutions) skews the amount of holofoil cards immensely. Inversely, base set lacked any reverse holofoil (where the text has holograpic foil rather than the image of the Pokemon). Further, higher rarity tiers introduced in more recent sets (2017 and 2025) blur the lines - "full art" and "special illustration rare" and "secret" all describe rare cards with art covering the entire card, but the company distinguishes between these in the print runs. 
 
 Now we have a feel for how rarity and card design are distributed, and how that distribution has changed over time. What if we now relate these to our research questions: How do rarity and card design affect card price?
 
@@ -213,6 +216,7 @@ cardDesignCompletePokemonDataset |>
   theme_minimal()
 
 ```
+Understandably, the rarer tiers are worth more; the cards appear less frequently, so they have a higher value. On average, holofoils are the most valuable design type for the same reason; rare cards typically have a holographic effect on them.
 
 But these distributions raise more questions: how does nostalgia factor into this? Here, we quantify nostalgia with how long ago a set was released, so how does nostalgia affect these relationships between card design and price? What about the relationship between rarity and price? 
 
