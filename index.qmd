@@ -6,7 +6,7 @@ title: "Report"
 
 To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.
 
-This GitHub repository uses R Studio version 4.5+.
+This GitHub repository uses R Studio version 4.5+. The Pokemon set data comes from TCGCSV, which updates daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. 
 
 #OUR EXPLORATORY DATA ANALYSIS 
 
