@@ -1,6 +1,12 @@
 ---
-title: "Report"
+title: "Pokemon TCG Data Report"
+format: html 
 ---
+## Group Members
+
+- Ethan De Brauw 
+- Linnea Joanen
+- Eli Stottrup
 
 **Motivation:** Pokemon is the biggest media franchise in the world. The financial and social stakes underlying its trading card game (TCG) component have only grown more pressing as the company rounds its 30th Anniversary mark in 2026. We are interested in exploring the value and print histories of the Pokemon TCG. 
 
@@ -9,6 +15,7 @@ title: "Report"
 To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.
 
 This GitHub repository uses R Studio version 4.5+. The Pokemon set data comes from TCGCSV, which updates daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. 
+
 
 #OUR EXPLORATORY DATA ANALYSIS 
 
@@ -81,6 +88,9 @@ cardDesignCompletePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDra
   )) |>
   filter(!is.na(subTypeName))
 
+cardDesignCompletePokemonDataset <- cardDesignCompletePokemonDataset |>
+  filter(!name == "Alakazam Star")
+
 rarity_order <- c("Common", "Uncommon", "Rare", "Holo Rare", "Ultra Rare", "Special Illustration Rare", "Double Rare", "Full Art", "Secret", "Hyper Rare")
 
 rarity_color  <- c(
@@ -112,7 +122,8 @@ To explore this data and do our analysis, it is easiest to start with univariate
 # Card design univariate THIS MUST BE FIXED 
 cardDesignCompletePokemonDataset |>
   filter(!is.na(subTypeName)) |>
-  ggplot(aes(x = factor(subTypeName, levels = design_order), fill = extRarity)) +
+  ggplot(aes(x = factor(subTypeName, levels = design_order), fill = subTypeName)) +
+ scale_fill_manual(values = design_color, drop = TRUE) +
   geom_bar() +
   labs(
     title = "Distribution of Pokémon Card Designs",
@@ -131,7 +142,7 @@ cardDesignCompletePokemonDataset |>
   labs(x = "Rarity", y = "Count") +
   theme_minimal() +
   theme(legend.position = "none") +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) 
 ```
 
 How have rarity and design distributions changed over the course of time - did certain rarities get printed more, and did certain card designs get printed less?
@@ -297,7 +308,7 @@ cardDesignCompletePokemonDataset |>
     x = "Card Design",
     y = "Market Price (Log Scale)"
   ) +
-  theme_minimal()
+  theme_minimal() 
 ```
 
 With this many variables, our graphs are starting to get to be too busy, so let's try to isolate that nostalgia, by looking at price over the course of different sets.
