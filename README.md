@@ -5,8 +5,9 @@
 ##About
 
 Our project seeks to understand how card rarity, card design, and nostalgia make some Pokémon cards more valuable than 
-others. By analyzing Pokémon cards from six sets: [insert sets], we show how distributions of rarity and card design evolved
-over time, with the time since a set was released demonstrating how nostalgia affects card value. 
+others. By analyzing Pokémon cards from six sets: Base set, EX Crystal Guardians, EX Dragon Frontiers, XY Base, Burning 
+Shadows, and Prismatic. We show how distributions of rarity and card design evolvedover time, with the time since a set was
+released demonstrating how nostalgia affects card value. 
 
 
 ##Quickstart
