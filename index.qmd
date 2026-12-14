@@ -112,7 +112,7 @@ To explore this data and do our analysis, it is easiest to start with univariate
 # Card design univariate THIS MUST BE FIXED 
 cardDesignCompletePokemonDataset |>
   filter(!is.na(subTypeName)) |>
-  ggplot(aes(x = factor(subTypeName, levels = design_order))) +
+  ggplot(aes(x = factor(subTypeName, levels = design_order), fill = extRarity)) +
   geom_bar() +
   labs(
     title = "Distribution of Pokémon Card Designs",
