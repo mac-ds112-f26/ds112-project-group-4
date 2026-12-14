@@ -130,7 +130,8 @@ cardDesignCompletePokemonDataset |>
     x = "Card Design",
     y = "Number of Cards"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(panel.grid = element_blank())
 
 
 #Best Viz
@@ -139,10 +140,11 @@ cardDesignCompletePokemonDataset |>
   ggplot(aes(x = factor(extRarity, levels = rarity_order), fill = extRarity)) +
   geom_bar() +
   scale_fill_manual(values = rarity_color) +
-  labs(x = "Rarity", y = "Count") +
+  labs(x = "Rarity", y = "Count", title = "Distribution of Rarity Across All Pokemon Sets") +
   theme_minimal() +
   theme(legend.position = "none") +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) 
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  theme(panel.grid = element_blank())
 ```
 
 How have rarity and design distributions changed over the course of time - did certain rarities get printed more, and did certain card designs get printed less?
@@ -172,7 +174,9 @@ cardDesignCompletePokemonDataset |>
     y = "Percentage of Cards",
     fill = "Rarity"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+
 
 # Card design univariate, grouped by set/year of release
 
@@ -196,7 +200,9 @@ cardDesignCompletePokemonDataset |>
     y = "Percentage of Cards",
     fill = "Card Design Subtype"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+
 ```
 As suspected, fewer cards are printed without any foil effect as time goes on; the 2025 dataset (Prismatic Evolutions) skews the amount of holofoil cards immensely. Inversely, base set lacked any reverse holofoil (where the text has holograpic foil rather than the image of the Pokemon). Further, higher rarity tiers introduced in more recent sets (2017 and 2025) blur the lines - "full art" and "special illustration rare" and "secret" all describe rare cards with art covering the entire card, but the company distinguishes between these in the print runs. 
 
@@ -223,7 +229,10 @@ cardDesignCompletePokemonDataset |>
     x = "Card Rarity",
     y = "Market Price (Log Scale)"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+
+
 # Card design and market price bivariate 
 cardDesignCompletePokemonDataset |>
   filter(!is.na(marketPrice), !is.na(subTypeName)) |>
@@ -241,7 +250,8 @@ cardDesignCompletePokemonDataset |>
     x = "Card Type",
     y = "Market Price (Log Scale)"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(panel.grid = element_blank())
 
 ```
 Understandably, the rarer tiers are worth more; the cards appear less frequently, so they have a higher value. On average, holofoils are the most valuable design type for the same reason; rare cards typically have a holographic effect on them.
@@ -278,7 +288,8 @@ cardDesignCompletePokemonDataset |>
   theme_minimal() +
   theme(
     axis.text.x = element_text(angle = 45, hjust = 1),
-    legend.position = "none"
+    legend.position = "none",
+    panel.grid = element_blank()
   )
 
 cardDesignCompletePokemonDataset |>
@@ -286,9 +297,14 @@ cardDesignCompletePokemonDataset |>
   geom_boxplot() +
   scale_fill_manual(values = rarity_color) +
   scale_y_log10(labels = dollar) +
-  labs(x = "Rarity", y = "Market Price (in log form)") +
+  labs(title = "Relationship Between Rarity Tier & Market Price",
+       x = "Rarity",
+       y = "Market Price (in log form)"
+       ) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  theme(legend.position = "none")
+  theme_minimal() +
+  theme(legend.position = "none", panel.grid = element_blank(), axis.text.x = element_text(angle = 45, hjust = 1))
+
 
 
 # Multivariate visualization between card, market price and time (potentially by facet wrapping around sets/year of release)
@@ -308,7 +324,10 @@ cardDesignCompletePokemonDataset |>
     x = "Card Design",
     y = "Market Price (Log Scale)"
   ) +
-  theme_minimal() 
+  theme_minimal() +
+  theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 45, hjust = 1))
+
+
 ```
 
 With this many variables, our graphs are starting to get to be too busy, so let's try to isolate that nostalgia, by looking at price over the course of different sets.
@@ -333,7 +352,9 @@ cardDesignCompletePokemonDataset |>
     x = "Year of Release",
     y = "Market Price (Log Scale)"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(panel.grid = element_blank())
+
 ```
 
 Now we have a solid understanding of the interaction between price, nostalgia, card design and rarity across our four sets. While this is not inclusive of PSA/CGC grading - which increases value with a higher quality grade - the overall trends should still hold true.
@@ -369,13 +390,13 @@ pikachu <- cardDesignCompletePokemonDataset |>
     card_type = factor(card_type, levels = c("Regular", "Reverse Holo", "Pikachu ex"))
   )
 
-pikachu |>
-  arrange(year) |>
-  select(year, set_name, card_name, extRarity, subTypeName, marketPrice)
+#pikachu |>
+  #arrange(year) |>
+  #select(year, set_name, card_name, extRarity, subTypeName, marketPrice)
 
 # Which of our sets have no Pikachu at all?
-set_names |>
-  anti_join(pikachu, by = "set_name")
+#set_names |>
+#  anti_join(pikachu, by = "set_name")
 ```
 
 Pikachu appears in four of our six sets. Neither 2006 EX set (Crystal Guardians or Dragon Frontiers) includes a Pikachu card, so they appear as empty rows in the chart below.
@@ -509,7 +530,7 @@ species_prices <- species_cards |>
          subTypeName, extRarity, price, listing_only) |>
   arrange(desc(price))
 
-species_prices
+#species_prices
 ```
 
 ```{r, echo=FALSE}
@@ -585,9 +606,9 @@ species_plot |>
 
 
 # How many of the top species come from each set?
-species_plot |>
-  count(set_short, year, name = "species_in_top") |>
-  arrange(year)
+#species_plot |>
+#  count(set_short, year, name = "species_in_top") |>
+#  arrange(year)
 ```
 
 #OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
