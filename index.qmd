@@ -442,8 +442,145 @@ pikachu_plot |>
 
 The relationship isn't super clear here - maybe because the most valuable Pikachu cards aren't part of any set but are instead limited promo releases, like the Illustrator card or the Mario & Luigi cards. 
 
-#OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
 
+
+set_names <- tribble(
+  ~groupId, ~set_name,                 ~set_short,
+  604,      "Base Set",                "Base Set",
+  1395,     "EX Crystal Guardians",    "Crystal Guardians",
+  1411,     "EX Dragon Frontiers",     "Dragon Frontiers",
+  1387,     "XY Base Set",             "XY",
+  1957,     "SM Burning Shadows",      "Burning Shadows",
+  23821,    "SV Prismatic Evolutions", "Prismatic Evolutions"
+)
+
+species_cards <- cardDesignCompletePokemonDataset |>
+  left_join(set_names, by = "groupId") |>
+  mutate(
+    # Charizard Star (Dragon Frontiers) has no recent sales, so fall back to its
+    # lowest current listing rather than dropping the set's most valuable card
+    price = coalesce(marketPrice, lowPrice),
+    listing_only = is.na(marketPrice) & !is.na(lowPrice),
+
+    # strip card numbers and labels in brackets: "(Delta Species)", "(Full Art)", "(Secret)" ...
+    base_name = name |>
+      str_remove(" - \\d+/\\d+") |>
+      str_remove_all("\\s*\\(.*?\\)") |>
+      str_squish(),
+
+    # card type, read from the name
+    card_type = case_when(
+      str_detect(base_name, "^M .* EX$") ~ "Mega EX",
+      str_detect(base_name, " EX$")      ~ "EX",
+      str_detect(base_name, " ex$")      ~ "ex",
+      str_detect(base_name, " GX$")      ~ "GX",
+      str_detect(base_name, " Star$")    ~ "Star",
+      TRUE                               ~ ""            # regular card: no tag
+    ),
+
+    # species: drop the card-type words and Ogerpon's mask names
+    species = base_name |>
+      str_remove("^M ") |>
+      str_remove(" (EX|ex|GX|Star)$") |>
+      str_remove("^(Teal|Hearthflame|Wellspring|Cornerstone) Mask ")
+  ) |>
+  filter(!is.na(price))
+
+# Each species' most valuable card in each set
+species_prices <- species_cards |>
+  group_by(set_name, species) |>
+  slice_max(price, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(year, set_name, set_short, species, card_type, top_card = name,
+         subTypeName, extRarity, price, listing_only) |>
+  arrange(desc(price))
+
+species_prices
+```
+
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
+#| fig-width: 9
+#| fig-height: 9
+
+top_n_species <- 25   # change to show more or fewer species
+
+# Short dollar labels: $10.5K, $728, $4.50
+short_dollar <- function(x) {
+  case_when(
+    round(x) >= 1000 ~ paste0("$", formatC(x / 1000, format = "f", digits = 1), "K"),
+    x >= 10          ~ paste0("$", round(x)),
+    TRUE             ~ sprintf("$%.2f", x)
+  )
+}
+
+species_plot <- species_prices |>
+  slice_head(n = top_n_species) |>
+  mutate(
+    rank = row_number(),
+    # if a species makes the list from two sets, say which is which
+    repeated = species %in% species[duplicated(species)],
+    y_lab = paste0(rank, ".  ", species,
+                   if_else(card_type == "", "", paste0(" ", card_type))),
+    y_lab = fct_rev(fct_inorder(y_lab)),                   # #1 at the top
+    label = paste0(short_dollar(price), if_else(listing_only, "*", ""),
+                   "  ", set_short, " (", year, ")"),
+    extRarity = factor(extRarity, levels = rarity_order)
+  )
+
+x_floor <- 10^floor(log10(min(species_plot$price)))        # common left edge
+
+species_plot |>
+  ggplot(aes(x = price, y = y_lab)) +
+  geom_segment(aes(x = x_floor, xend = price, yend = y_lab),
+               color = "grey85", linewidth = 1.4) +
+  geom_point(aes(fill = extRarity), shape = 21, size = 4.5,
+             color = "grey30", stroke = 0.6) +
+  geom_text(aes(label = label), hjust = 0, nudge_x = 0.06,
+            size = 3.2, color = "grey20") +
+  scale_x_log10(breaks = c(10, 30, 100, 300, 1000, 3000, 10000),
+                labels = short_dollar,
+                expand = expansion(mult = c(0, 0.32))) +
+  coord_cartesian(xlim = c(x_floor, NA)) +
+  scale_fill_manual(values = rarity_color, drop = TRUE) +
+  labs(
+    title = paste("The", top_n_species, "Most Valuable Pokemon Species Across Our Six Sets"),
+    subtitle = paste0("Price of each species' most valuable card, highest first.\n",
+                      "Color = rarity of that card. ex / EX / GX / Mega EX / Star = special card type; no tag = regular.\n",
+                      "* Lowest current listing (no recent sales)."),
+    x = "Market Price (Log Scale)",
+    y = NULL, fill = NULL
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "top",
+    legend.justification = "left",
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.y = element_text(hjust = 0, color = "grey15"),
+    plot.title = element_text(face = "bold"),
+    plot.subtitle = element_text(color = "grey35")
+  )
+```
+
+```{r, echo=FALSE}
+#| message: false
+#| warning: false
+
+
+# How many of the top species come from each set?
+species_plot |>
+  count(set_short, year, name = "species_in_top") |>
+  arrange(year)
+```
+
+#OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
+These last few graphs looking at the species values encapsulates the whole project; the rarest cards tend to have holographic or other special effects, and the most valuable among those tend to be species from the first three generations of Pokemon (Charizard is Generation 1, Mew is Generation 1, Snorlax is Generation 1, Celebi is Generation 2, and Umbreon is Generation 2.)
 
 
 #INCREASING AMOUNT OF RARE CARDS BEING PRINTED
