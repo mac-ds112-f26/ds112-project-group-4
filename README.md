@@ -32,4 +32,20 @@ To install the packages, in rstudio open the packages pane, click install, and i
 *downlit, xml2, wordcloud2, here, tidyverse* keeping the commas between the packages. Then, make sure install dependencies is
 checked, and then click install and wait for the installation to finish. 
 
+##Result
+
+If everything worked correctly, you should be able to be able to access our index.qmd document, which should start with:
+
+---
+title: "Pokemon TCG Data Report"
+---
+
+**Research Question:** How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+
+
+If not, try repeating the steps above, or try reaching out to us about any potential issues accessing our research.
+
+
+
+
 
