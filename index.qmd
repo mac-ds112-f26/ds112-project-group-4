@@ -302,7 +302,7 @@ cardDesignCompletePokemonDataset |>
   theme_minimal()
 ```
 
-Now we have a solid understanding of the interaction between price, nostalgia, card design and rarity across our four sets. 
+Now we have a solid understanding of the interaction between price, nostalgia, card design and rarity across our four sets. While this is not inclusive of PSA/CGC grading - which increases value with a higher quality grade - the overall trends should still hold true. 
 
 #OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
 
