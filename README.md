@@ -5,8 +5,9 @@
 ##About
 
 Our project seeks to understand how card rarity, card design, and nostalgia make some Pokémon cards more valuable than 
-others. By analyzing Pokémon cards from six sets: [insert sets], we show how distributions of rarity and card design evolved
-over time, with the time since a set was released demonstrating how nostalgia affects card value. 
+others. By analyzing Pokémon cards from six sets: Base set, EX Crystal Guardians, EX Dragon Frontiers, XY Base, Burning 
+Shadows, and Prismatic. We show how distributions of rarity and card design evolvedover time, with the time since a set was
+released demonstrating how nostalgia affects card value. 
 
 
 ##Quickstart
@@ -31,5 +32,21 @@ in Rproj.
 To install the packages, in rstudio open the packages pane, click install, and in the packages textbox type *rmarkdown,* 
 *downlit, xml2, wordcloud2, here, tidyverse* keeping the commas between the packages. Then, make sure install dependencies is
 checked, and then click install and wait for the installation to finish. 
+
+##Result
+
+If everything worked correctly, you should be able to be able to access our index.qmd document, which should start with:
+
+---
+title: "Pokemon TCG Data Report"
+---
+
+**Research Question:** How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+
+
+If not, try repeating the steps above, or try reaching out to us about any potential issues accessing our research.
+
+
+
 
 
