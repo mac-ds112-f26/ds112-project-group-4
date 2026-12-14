@@ -2,62 +2,309 @@
 title: "Report"
 ---
 
-How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+**Research Question:** How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?
+
+To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.
+
+This GitHub repository uses R Studio version 4.5+. The Pokemon set data comes from TCGCSV, which updates daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. 
 
 #OUR EXPLORATORY DATA ANALYSIS 
 
 ```{r}
 library(tidyverse)
-#import our data here
+library(DataExplorer)
+library(summarytools)
+library(stringr)
+library(scales)
+
+
+# this code is building the larger dataset from 1999 - 2025.
+
+
+baseSet <- read.csv("BaseSetProductsAndPrices.csv")
+baseSet <- baseSet |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 1999)
+
+exCrystalGuardians <- read.csv("EXCrystalGuardiansProductsAndPrices.csv")
+exCrystalGuardians <- exCrystalGuardians |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
+
+exDragonFrontiers <- read.csv("EXDragonFrontiersProductsAndPrices.csv")
+exDragonFrontiers <- exDragonFrontiers |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
+
+smBurningShadows <- read.csv("SM-BurningShadowsProductsAndPrices.csv")
+smBurningShadows <- smBurningShadows |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2017)
+
+svPrismaticEvolutions <- read.csv("SVPrismaticEvolutionsProductsAndPrices.csv")
+svPrismaticEvolutions <- svPrismaticEvolutions |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2025)
+
+xyBase <- read.csv("XYBaseSetProductsAndPrices.csv")
+xyBase <- xyBase |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2014)
 ```
-
-
-To explore this data and do our analysis, it is easiest to start with univariate visualizations of rarity and card design across all sets.
 
 ```{r}
-# Rarity univariate
+#combined_df <- bind_rows(df1, df2, df3, df4, df5, df6)
+cardDesignCompletePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDragonFrontiers, smBurningShadows, svPrismaticEvolutions, xyBase) |>
+  select(-extUPC) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Full Art"), 
+    "Full Art",
+    extRarity
+  )) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Secret"), 
+    "Secret",
+    extRarity
+  )) |>
+  filter(!is.na(subTypeName))
 
-# Card design univariate
+rarity_order <- c("Common", "Uncommon", "Rare", "Holo Rare", "Ultra Rare", "Special Illustration Rare", "Double Rare", "Full Art", "Secret", "Hyper Rare")
 
+rarity_color  <- c(
+  "Common" = "#E8DFCA", 
+  "Uncommon" = "#B5E2C3", 
+  "Rare" = "#A8D8EA",
+  "Holo Rare" = "#FDF0A6", 
+  "Ultra Rare" = "#FFBC9A", 
+  "Special Illustration Rare" = "#F7B2BD",
+  "Double Rare" = "#D4B8E8", 
+  "Full Art" = "#9ED9D2", 
+  "Secret" = "#F2A6D0", 
+  "Hyper Rare" = "#F5D77F")
+
+design_order <- c("Normal", "Reverse Holofoil", "Holofoil")
+
+design_color <- c(
+  "Normal" = "#E8DFCA",
+  "Reverse Holofoil" = "#A8D8EA",
+  "Holofoil" = "#F2A6D0"
+)
 ```
 
-We're also curious how this changed over the course of time- did certain rarities become more common, or did certain card types become rarer?
+To explore this data and do our analysis, it is easiest to start with univariate visualizations of rarity and card design across all sets. Understandably, most cards fall under the "common" or "uncommon" tiers - however, there are a few different high-rarity tiers that complicate this distinction. Further, card design is evenly distributed - which is curious, considering holographic foil is typically associated with high-value, rarer cards. Looking at year-by-year distribution on card design may explain this in our yearly viz. 
+
+```{r}
+# Card design univariate THIS MUST BE FIXED 
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(subTypeName)) |>
+  ggplot(aes(x = factor(subTypeName, levels = design_order))) +
+  geom_bar() +
+  labs(
+    title = "Distribution of Pokémon Card Designs",
+    x = "Card Design",
+    y = "Number of Cards"
+  ) +
+  theme_minimal()
+
+
+#Best Viz
+
+cardDesignCompletePokemonDataset |>
+  ggplot(aes(x = factor(extRarity, levels = rarity_order), fill = extRarity)) +
+  geom_bar() +
+  scale_fill_manual(values = rarity_color) +
+  labs(x = "Rarity", y = "Count") +
+  theme_minimal() +
+  theme(legend.position = "none") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+How have rarity and design distributions changed over the course of time - did certain rarities get printed more, and did certain card designs get printed less?
 
 ```{r}
 # Rarity univariate, grouped by set/year of release
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(extRarity)) |>
+  count(year, extRarity) |>
+  group_by(year) |>
+  mutate(
+    percentage = n / sum(n)
+  ) |>
+  ggplot(aes(
+    x = factor(year),
+    y = percentage,
+    fill = extRarity
+  )) +
+  geom_col(position = "fill") +
+  scale_fill_manual(values = rarity_color) +
+  labs(
+    title = "Changes in Pokémon Card Rarity Over Time",
+    x = "Year of Release",
+    y = "Percentage of Cards",
+    fill = "Rarity"
+  ) +
+  theme_minimal()
 
 # Card design univariate, grouped by set/year of release
 
-
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(subTypeName)) |>
+  count(year, subTypeName) |>
+  group_by(year) |>
+  mutate(
+    percentage = n / sum(n)
+  ) |>
+  ggplot(aes(
+    x = factor(year),
+    y = percentage,
+    fill = subTypeName
+  )) +
+  geom_col(position = "fill") +
+  scale_fill_manual(values = design_color) +
+  labs(
+    title = "Changes in Pokémon Card Design Over Time",
+    x = "Year of Release",
+    y = "Percentage of Cards",
+    fill = "Card Design Subtype"
+  ) +
+  theme_minimal()
 ```
+As suspected, fewer cards are printed without any foil effect as time goes on; the 2025 dataset (Prismatic Evolutions) skews the amount of holofoil cards immensely. Inversely, base set lacked any reverse holofoil (where the text has holograpic foil rather than the image of the Pokemon). Further, higher rarity tiers introduced in more recent sets (2017 and 2025) blur the lines - "full art" and "special illustration rare" and "secret" all describe rare cards with art covering the entire card, but the company distinguishes between these in the print runs. 
 
 Now we have a feel for how rarity and card design are distributed, and how that distribution has changed over time. What if we now relate these to our research questions: How do rarity and card design affect card price?
 
 ```{r}
 # Rarity and market price bivariate
-
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(marketPrice), !is.na(extRarity)) |>
+  ggplot(aes(
+    x = fct_reorder(extRarity, marketPrice, median),
+    y = marketPrice,
+    fill = extRarity
+  )) +
+  geom_boxplot() +
+  scale_y_log10(labels = dollar_format()) +
+  scale_fill_manual(values = rarity_color) +
+  coord_flip() +
+  labs(
+    title = "How Card Rarity Influences Market Price",
+    x = "Card Rarity",
+    y = "Market Price (Log Scale)"
+  ) +
+  theme_minimal()
 # Card design and market price bivariate 
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(marketPrice), !is.na(subTypeName)) |>
+  ggplot(aes(
+    x = fct_reorder(subTypeName, marketPrice, median),
+    y = marketPrice,
+    fill = subTypeName
+  )) +
+  geom_boxplot() +
+  scale_y_log10(labels = dollar_format()) +
+  scale_fill_manual(values = design_color) +
+  coord_flip() +
+  labs(
+    title = "How Card Type Influences Market Price",
+    x = "Card Type",
+    y = "Market Price (Log Scale)"
+  ) +
+  theme_minimal()
 
 ```
+Understandably, the rarer tiers are worth more; the cards appear less frequently, so they have a higher value. On average, holofoils are the most valuable design type for the same reason; rare cards typically have a holographic effect on them.
 
 But these distributions raise more questions: how does nostalgia factor into this? Here, we quantify nostalgia with how long ago a set was released, so how does nostalgia affect these relationships between card design and price? What about the relationship between rarity and price? 
 
 ```{r}
+cardDesignCompletePokemonDataset <- cardDesignCompletePokemonDataset |>
+  mutate(
+    card_age = 2026 - year
+  )
+
 # Multivariate visualization between rarity, market price, and time (potentially by facet wrapping around sets/year of release)
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(extRarity), marketPrice > 0) |>
+  ggplot(aes(
+    x = factor(extRarity, levels = rarity_order),
+    y = marketPrice,
+    fill = extRarity
+  )) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = rarity_color) +
+  scale_y_log10(labels = dollar_format()) +
+  facet_wrap(~year) +
+  labs(
+    title = "The Relationship Between Rarity, Price, and Release Year",
+    x = "Card Rarity",
+    y = "Market Price (Log Scale)"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none"
+  )
 
-# Multivariate visualization between rarity, market price and time (potentially by facet wrapping around sets/year of release)
+cardDesignCompletePokemonDataset |>
+  ggplot(aes(x = factor(extRarity, levels = rarity_order), y = marketPrice, fill = extRarity)) +
+  geom_boxplot() +
+  scale_fill_manual(values = rarity_color) +
+  scale_y_log10(labels = dollar) +
+  labs(x = "Rarity", y = "Market Price (in log form)") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  theme(legend.position = "none")
 
+
+# Multivariate visualization between card, market price and time (potentially by facet wrapping around sets/year of release)
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(subTypeName), marketPrice > 0) |>
+  ggplot(aes(
+    x = factor(subTypeName, levels = design_order),
+    y = marketPrice,
+    fill = subTypeName
+  )) +
+  geom_boxplot(outlier.alpha = 0.3) +
+  scale_fill_manual(values = design_color) +
+  scale_y_log10(labels = dollar_format()) +
+  facet_wrap(~year) +
+  labs(
+    title = "The Relationship Between Card Design, Price, and Release Year",
+    x = "Card Design",
+    y = "Market Price (Log Scale)"
+  ) +
+  theme_minimal()
 ```
 
 With this many variables, our graphs are starting to get to be too busy, so let's try to isolate that nostalgia, by looking at price over the course of different sets.
 
 ```{r}
+
 # Bivariate between set/year of release and market price
 
-
+cardDesignCompletePokemonDataset |>
+  filter(!is.na(year), !is.na(marketPrice), marketPrice > 0) |>
+  ggplot(aes(
+    x = factor(year),
+    y = marketPrice
+  )) +
+  geom_boxplot(fill = "steelblue", outlier.alpha = 0.3) +
+  scale_y_log10(labels = scales::dollar_format()) +
+  labs(
+    title = "Pokémon Card Market Prices Across Release Years",
+    subtitle = "Comparing the distribution of card values over time",
+    x = "Year of Release",
+    y = "Market Price (Log Scale)"
+  ) +
+  theme_minimal()
 ```
 
-Now we have a solid understanding of the interaction between price, nostalgia, card design and rarity across our four sets. 
+Now we have a solid understanding of the interaction between price, nostalgia, card design and rarity across our four sets. While this is not inclusive of PSA/CGC grading - which increases value with a higher quality grade - the overall trends should still hold true. 
 
 #OVERVIEW OF THE VARIABLES (Foil type, Species, Rarity)
 
