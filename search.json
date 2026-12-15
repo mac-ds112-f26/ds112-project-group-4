@@ -23,8 +23,8 @@
     "objectID": "index.html#motivation",
     "href": "index.html#motivation",
     "title": "Pokemon Analysis",
-    "section": "Motivation :",
-    "text": "Motivation :\nPokemon is the biggest media franchise in the world. The financial and social stakes underlying its trading card game (TCG) component have only grown more pressing as the company rounds its 30th Anniversary mark in 2026. We are interested in exploring the value and print histories of the Pokemon TCG.",
+    "section": "Motivation",
+    "text": "Motivation\nPokemon is the biggest media franchise in the world. The financial and social stakes underlying its trading card game (TCG) component have only grown more pressing as the company rounds its 30th Anniversary mark in 2026. We are interested in exploring the value and print histories of the Pokemon TCG.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pokemon TCG Data Report</span>"
     ]
@@ -43,8 +43,8 @@
     "objectID": "index.html#research-question",
     "href": "index.html#research-question",
     "title": "Pokemon Analysis",
-    "section": "Research Question :",
-    "text": "Research Question :\nHow does rarity, nostalgia, and card design shape the economic value of Pokemon cards?\nTo answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.",
+    "section": "Research Question",
+    "text": "Research Question\nHow does rarity, nostalgia, and card design shape the economic value of Pokemon cards?\nTo answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pokemon TCG Data Report</span>"
     ]
@@ -53,8 +53,8 @@
     "objectID": "index.html#data",
     "href": "index.html#data",
     "title": "Pokemon Analysis",
-    "section": "Data :",
-    "text": "Data :\nThe Pokemon set data comes from TCGCSV, which is updated daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. The five datasets we aggregated were, xyBaseSet, SVPrismaticEvolutions, SM-BurningShadows, BaseSet, EXCrystalGuardians, and EXDragonFrontiers.\nThe aggregate data set has a total of 29 variables and 1156 observations. Among those variables there’s release year, card text, card design type, card rarity type, card name, market value, & etc.\nWith regard to cleaning, we removed observations for sealed Pokemon product, which are not Pokemon cards themselves but rather contain them. We also removed observations for trainer cards, which if included them would skew the data as their value is contingent on their inclusion in the current TCG format which changes often and would not help when looking at longer trends.",
+    "section": "Data",
+    "text": "Data\nThe Pokemon set data comes from TCGCSV, which is updated daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. The five datasets we aggregated were, xyBaseSet, SVPrismaticEvolutions, SM-BurningShadows, BaseSet, EXCrystalGuardians, and EXDragonFrontiers.\nThe aggregate data set has a total of 29 variables and 1156 observations. Among those variables there’s release year, card text, card design type, card rarity type, card name, market value, & etc.\nWith regard to cleaning, we removed observations for sealed Pokemon product, which are not Pokemon cards themselves but rather contain them. We also removed observations for trainer cards, which if included them would skew the data as their value is contingent on their inclusion in the current TCG format which changes often and would not help when looking at longer trends.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pokemon TCG Data Report</span>"
     ]
@@ -105,7 +105,7 @@
     "href": "eda/eda-member2.html",
     "title": "Linnea Joanen EDA",
     "section": "",
-    "text": "1. Importing data ——————————————–\nCode\ninstall.packages(c(\"readr\", \"dplyr\", \"tidyr\", \"ggplot2\", \"stringr\", \"forcats\", \"lubridate\", \"tibble\", \"scales\"))\n\n\nThe following package(s) will be installed:\n- dplyr     [1.2.1]\n- forcats   [1.0.1]\n- ggplot2   [4.0.5]\n- lubridate [1.9.5]\n- readr     [2.2.0]\n- scales    [1.4.0]\n- stringr   [1.6.0]\n- tibble    [3.3.1]\n- tidyr     [1.3.2]\nThese packages will be installed into \"~/Desktop/introToDataScience/ds112-project-group-4/renv/library/windows/R-4.6/x86_64-w64-mingw32\".\n\n# Installing packages --------------------------------------------------------\n- Installing tibble ...                         OK [linked from cache]\n- Installing readr ...                          OK [linked from cache]\n- Installing dplyr ...                          OK [linked from cache]\n- Installing stringr ...                        OK [linked from cache]\n- Installing tidyr ...                          OK [linked from cache]\n- Installing scales ...                         OK [linked from cache]\n- Installing ggplot2 ...                        OK [linked from cache]\n- Installing forcats ...                        OK [linked from cache]\n- Installing lubridate ...                      OK [linked from cache]\nSuccessfully installed 9 packages in 0.1 seconds.\nCode\nlibrary(readr)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\nlibrary(stringr)\nlibrary(forcats)\nlibrary(lubridate)\nlibrary(tibble)\nlibrary(scales)\nCode\nfrontiers_raw &lt;- read_csv(\"EXDragonFrontiersProductsAndPrices.csv\")\n\nprismatic_raw &lt;- read_csv(\"SVPrismaticEvolutionsProductsAndPrices.csv\")\nCode\ntheme_set(theme_minimal(base_size = 12))\nset_colours &lt;- c(\"EX Dragon Frontiers\" = \"#284fa8\", \"Prismatic Evolutions\" = \"#c048db\")",
+    "text": "1. Importing data ——————————————–\nCode\ninstall.packages(c(\"readr\", \"dplyr\", \"tidyr\", \"ggplot2\", \"stringr\", \"forcats\", \"lubridate\", \"tibble\", \"scales\"))\n\n\nThe following package(s) will be installed:\n- dplyr     [1.2.1]\n- forcats   [1.0.1]\n- ggplot2   [4.0.5]\n- lubridate [1.9.5]\n- readr     [2.2.0]\n- scales    [1.4.0]\n- stringr   [1.6.0]\n- tibble    [3.3.1]\n- tidyr     [1.3.2]\nThese packages will be installed into \"~/Desktop/introToDataScience/ds112-project-group-4/renv/library/windows/R-4.6/x86_64-w64-mingw32\".\n\n# Installing packages --------------------------------------------------------\n- Installing tibble ...                         OK [linked from cache]\n- Installing readr ...                          OK [linked from cache]\n- Installing dplyr ...                          OK [linked from cache]\n- Installing stringr ...                        OK [linked from cache]\n- Installing tidyr ...                          OK [linked from cache]\n- Installing scales ...                         OK [linked from cache]\n- Installing ggplot2 ...                        OK [linked from cache]\n- Installing forcats ...                        OK [linked from cache]\n- Installing lubridate ...                      OK [linked from cache]\nSuccessfully installed 9 packages in 0.15 seconds.\nCode\nlibrary(readr)\nlibrary(dplyr)\nlibrary(tidyr)\nlibrary(ggplot2)\nlibrary(stringr)\nlibrary(forcats)\nlibrary(lubridate)\nlibrary(tibble)\nlibrary(scales)\nCode\nfrontiers_raw &lt;- read_csv(\"EXDragonFrontiersProductsAndPrices.csv\")\n\nprismatic_raw &lt;- read_csv(\"SVPrismaticEvolutionsProductsAndPrices.csv\")\nCode\ntheme_set(theme_minimal(base_size = 12))\nset_colours &lt;- c(\"EX Dragon Frontiers\" = \"#284fa8\", \"Prismatic Evolutions\" = \"#c048db\")",
     "crumbs": [
       "EDA",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Linnea Joanen EDA</span>"

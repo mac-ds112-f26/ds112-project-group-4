@@ -389,10 +389,10 @@ cookieconsent.run({
   <ul>
   <li><a href="#pokemon-tcg-data-science-presentation-video" id="toc-pokemon-tcg-data-science-presentation-video" class="nav-link active" data-scroll-target="#pokemon-tcg-data-science-presentation-video">Pokemon TCG Data Science Presentation Video</a></li>
   <li><a href="#pokemon-tcg-slides" id="toc-pokemon-tcg-slides" class="nav-link" data-scroll-target="#pokemon-tcg-slides">Pokemon TCG Slides</a></li>
-  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation :</a></li>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link" data-scroll-target="#motivation">Motivation</a></li>
   <li><a href="#background-information" id="toc-background-information" class="nav-link" data-scroll-target="#background-information">Background Information</a></li>
-  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question :</a></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data :</a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
   <li><a href="#data-insights" id="toc-data-insights" class="nav-link" data-scroll-target="#data-insights">Data Insights</a></li>
   <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
   <li><a href="#limitations-and-next-steps" id="toc-limitations-and-next-steps" class="nav-link" data-scroll-target="#limitations-and-next-steps">Limitations and Next Steps</a></li>
@@ -445,7 +445,7 @@ cookieconsent.run({
 <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQVP5L0JzoLrKwr-b1_jnARKpZ1WOXL334pBLnPmp_pzJpZf-2Y_vGgCtONjw4JonGSfCpa_CMw0EBp/pubembed?start=true&amp;loop=true&amp;delayms=5000" frameborder="0" width="100%" height="500px" allowfullscreen="true"></iframe>
 </section>
 <section id="motivation" class="level2">
-<h2 class="anchored" data-anchor-id="motivation">Motivation :</h2>
+<h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
 <p>Pokemon is the biggest media franchise in the world. The financial and social stakes underlying its trading card game (TCG) component have only grown more pressing as the company rounds its 30th Anniversary mark in 2026. We are interested in exploring the value and print histories of the Pokemon TCG.</p>
 </section>
 <section id="background-information" class="level2">
@@ -453,12 +453,12 @@ cookieconsent.run({
 <p>Pokemon cards are broken up into different rarity tiers and design categories, these rarity tiers and design categories are set by the company. In this dataset there are rarity tiers with physical design differences that are not reflected in the different design categories. There is a wide range or rarity tiers, while there are only three main design categories. These design categories are normal, holofoil (holo), and reverse holofoil (reverse-holo). Photos of these design categories and rarity tiers are provided on slide three of the slideshow above.</p>
 </section>
 <section id="research-question" class="level2">
-<h2 class="anchored" data-anchor-id="research-question">Research Question :</h2>
+<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
 <p><strong>How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?</strong></p>
 <p>To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.</p>
 </section>
 <section id="data" class="level2">
-<h2 class="anchored" data-anchor-id="data">Data :</h2>
+<h2 class="anchored" data-anchor-id="data">Data</h2>
 <p>The Pokemon set data comes from <a href="https://tcgcsv.com/">TCGCSV</a>, which is updated daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. The five datasets we aggregated were, xyBaseSet, SVPrismaticEvolutions, SM-BurningShadows, BaseSet, EXCrystalGuardians, and EXDragonFrontiers.</p>
 <p>The aggregate data set has a total of 29 variables and 1156 observations. Among those variables there’s release year, card text, card design type, card rarity type, card name, market value, &amp; etc.</p>
 <p>With regard to cleaning, we removed observations for sealed Pokemon product, which are not Pokemon cards themselves but rather contain them. We also removed observations for trainer cards, which if included them would skew the data as their value is contingent on their inclusion in the current TCG format which changes often and would not help when looking at longer trends.</p>
@@ -1075,19 +1075,19 @@ cookieconsent.run({
 <span id="cb1-12"><a href="#cb1-12"></a><span class="in">&lt;iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQVP5L0JzoLrKwr-b1_jnARKpZ1WOXL334pBLnPmp_pzJpZf-2Y_vGgCtONjw4JonGSfCpa_CMw0EBp/pubembed?start=true&amp;loop=true&amp;delayms=5000" frameborder="0" width="100%" height="500px" allowfullscreen="true"&gt;&lt;/iframe&gt;</span></span>
 <span id="cb1-13"><a href="#cb1-13"></a><span class="in">```</span></span>
 <span id="cb1-14"><a href="#cb1-14"></a></span>
-<span id="cb1-15"><a href="#cb1-15"></a><span class="fu">## Motivation :</span></span>
+<span id="cb1-15"><a href="#cb1-15"></a><span class="fu">## Motivation </span></span>
 <span id="cb1-16"><a href="#cb1-16"></a>Pokemon is the biggest media franchise in the world. The financial and social stakes underlying its trading card game (TCG) component have only grown more pressing as the company rounds its 30th Anniversary mark in 2026. We are interested in exploring the value and print histories of the Pokemon TCG. </span>
 <span id="cb1-17"><a href="#cb1-17"></a></span>
 <span id="cb1-18"><a href="#cb1-18"></a><span class="fu">## Background Information</span></span>
 <span id="cb1-19"><a href="#cb1-19"></a></span>
 <span id="cb1-20"><a href="#cb1-20"></a>Pokemon cards are broken up into different rarity tiers and design categories, these rarity tiers and design categories are set by the company. In this dataset there are rarity tiers with physical design differences that are not reflected in the different design categories. There is a wide range or rarity tiers, while there are only three main design categories. These design categories are normal, holofoil (holo), and reverse holofoil (reverse-holo). Photos of these design categories and rarity tiers are provided on slide three of the slideshow above. </span>
 <span id="cb1-21"><a href="#cb1-21"></a></span>
-<span id="cb1-22"><a href="#cb1-22"></a><span class="fu">## Research Question :</span></span>
+<span id="cb1-22"><a href="#cb1-22"></a><span class="fu">## Research Question</span></span>
 <span id="cb1-23"><a href="#cb1-23"></a>**How does rarity, nostalgia, and card design shape the economic value of Pokemon cards?**</span>
 <span id="cb1-24"><a href="#cb1-24"></a></span>
 <span id="cb1-25"><a href="#cb1-25"></a>To answer this question, we will investigate Pokemon Trading Card Game (TCG) sets from 1999, 2006, 2014, 2017, and 2025. Over time, new elemental types, new card design effects, and new rarity tiers were introduced - something we account for in our data joins below.</span>
 <span id="cb1-26"><a href="#cb1-26"></a></span>
-<span id="cb1-27"><a href="#cb1-27"></a><span class="fu">## Data :</span></span>
+<span id="cb1-27"><a href="#cb1-27"></a><span class="fu">## Data</span></span>
 <span id="cb1-28"><a href="#cb1-28"></a>The Pokemon set data comes from <span class="co">[</span><span class="ot">TCGCSV</span><span class="co">](https://tcgcsv.com/)</span>, which is updated daily with aggregate data from TCGPlayer product and pricing data. Our data is from November 2026. The five datasets we aggregated were, xyBaseSet, SVPrismaticEvolutions, SM-BurningShadows, BaseSet, EXCrystalGuardians, and EXDragonFrontiers.</span>
 <span id="cb1-29"><a href="#cb1-29"></a></span>
 <span id="cb1-30"><a href="#cb1-30"></a>The aggregate data set has a total of 29 variables and 1156 observations. Among those variables there's release year, card text, card design type, card rarity type, card name, market value, &amp; etc. </span>
