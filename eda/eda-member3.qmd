@@ -1,5 +1,5 @@
 ---
-title: "ELI STOTTRUP EDA GROUP MEMBER3"
+title: "ELI STOTTRUP EDA"
 format: html
 ---
 

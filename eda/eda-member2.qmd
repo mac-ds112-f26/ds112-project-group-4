@@ -1,6 +1,5 @@
 ---
-title: "EDA for Pokemon TCG sets: EX Dragon Frontiers (2006) vs. Prismatic Evolutions (2025)." 
-subtitle: "by Linnea J."
+title: "Linnea Joanen EDA" 
 output:
   html_document:
     toc: true
