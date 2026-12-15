@@ -1,0 +1,122 @@
+---
+title: "New Dataset Construction"
+format: html
+---
+```{r}
+library(tidyverse)
+library(DataExplorer)
+library(summarytools)
+library(stringr)
+
+#• Grass (covers Grass and Bug video game types)
+#• Fire
+#• Water (covers Water and Ice video game types)
+#• Lightning
+#• Psychic (covers Psychic, Ghost, and Poison video game types)
+#• Fighting (covers Fighting, Rock, and Ground video game types)
+#• Darkness
+#• Metal
+#• Dragon
+#• Fairy (retired after the Sword & Shield series, though older cards remain playable in Expanded formats)
+#• Colorless
+
+baseSet <- read.csv("BaseSetProductsAndPrices.csv")
+baseSet <- baseSet |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 1999)
+
+exCrystalGuardians <- read.csv("EXCrystalGuardiansProductsAndPrices.csv")
+exCrystalGuardians <- exCrystalGuardians |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
+
+exDragonFrontiers <- read.csv("EXDragonFrontiersProductsAndPrices.csv")
+exDragonFrontiers <- exDragonFrontiers |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
+
+smBurningShadows <- read.csv("SM-BurningShadowsProductsAndPrices.csv")
+smBurningShadows <- smBurningShadows |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2017)
+
+svPrismaticEvolutions <- read.csv("SVPrismaticEvolutionsProductsAndPrices.csv")
+svPrismaticEvolutions <- svPrismaticEvolutions |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2025)
+
+xyBase <- read.csv("XYBaseSetProductsAndPrices.csv")
+xyBase <- xyBase |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2014)
+```
+
+```{r}
+#combined_df <- bind_rows(df1, df2, df3, df4, df5, df6)
+completePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDragonFrontiers, smBurningShadows, svPrismaticEvolutions, xyBase) |>
+  select(-extUPC) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Full Art"), 
+    "Full Art",
+    extRarity
+  )) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Secret"), 
+    "Secret",
+    extRarity
+  ))
+
+#df <- df %>%
+#  mutate(target_col = if_else(
+#    str_ends(source_col, "_suffix"), 
+#    "New Value", 
+#    target_col
+#  ))
+
+```
+
+```{r}
+rarity_order <- c("Common", "Uncommon", "Rare", "Holo Rare", "Ultra Rare", "Special Illustration Rare", "Double Rare", "Full Art", "Secret", "Hyper Rare")
+
+rarity_color  <- c(
+  "Common" = "#E8DFCA", 
+  "Uncommon" = "#B5E2C3", 
+  "Rare" = "#A8D8EA",
+  "Holo Rare" = "#FDF0A6", 
+  "Ultra Rare" = "#FFBC9A", 
+  "Special Illustration Rare" = "#F7B2BD",
+  "Double Rare" = "#D4B8E8", 
+  "Full Art" = "#9ED9D2", 
+  "Secret" = "#F2A6D0", 
+  "Hyper Rare" = "#F5D77F")
+
+completePokemonDataset |>
+  ggplot(aes(x = factor(extRarity, levels = rarity_order), fill = extRarity)) +
+  geom_bar() +
+  scale_fill_manual(values = rarity_color) +
+  labs(x = "Rarity", y = "Count") +
+  theme_minimal() +
+  theme(legend.position = "none") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r}
+completePokemonDataset |>
+  ggplot(aes(x = factor(extRarity, levels = rarity_order), y = marketPrice, fill = extRarity)) +
+  geom_boxplot() +
+  scale_fill_manual(values = rarity_color) +
+  scale_y_log10(labels = dollar) +
+  labs(x = "Rarity", y = "Market Price (in log form)") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  theme(legend.position = "none")
+```
+
+
+
+

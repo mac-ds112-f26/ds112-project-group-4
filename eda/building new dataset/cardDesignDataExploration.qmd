@@ -1,0 +1,444 @@
+---
+title: "Card Design Data Exploration 2006-2025"
+format: html
+---
+```{r}
+library(tidyverse)
+library(DataExplorer)
+library(summarytools)
+library(stringr)
+
+#• Grass (covers Grass and Bug video game types)
+#• Fire
+#• Water (covers Water and Ice video game types)
+#• Lightning
+#• Psychic (covers Psychic, Ghost, and Poison video game types)
+#• Fighting (covers Fighting, Rock, and Ground video game types)
+#• Darkness
+#• Metal
+#• Dragon
+#• Fairy (retired after the Sword & Shield series, though older cards remain playable in Expanded formats)
+#• Colorless
+
+baseSet <- read.csv("BaseSetProductsAndPrices.csv")
+baseSet <- baseSet |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 1999)
+
+exCrystalGuardians <- read.csv("EXCrystalGuardiansProductsAndPrices.csv")
+exCrystalGuardians <- exCrystalGuardians |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
+
+exDragonFrontiers <- read.csv("EXDragonFrontiersProductsAndPrices.csv")
+exDragonFrontiers <- exDragonFrontiers |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2006)
+
+smBurningShadows <- read.csv("SM-BurningShadowsProductsAndPrices.csv")
+smBurningShadows <- smBurningShadows |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2017)
+
+svPrismaticEvolutions <- read.csv("SVPrismaticEvolutionsProductsAndPrices.csv")
+svPrismaticEvolutions <- svPrismaticEvolutions |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2025)
+
+xyBase <- read.csv("XYBaseSetProductsAndPrices.csv")
+xyBase <- xyBase |>
+  filter(!is.na(extHP)) |>
+  filter(extCardType %in% c("Colorless", "Fairy", "Dragon", "Metal", "Darkness", "Fighting", "Psychic", "Lightning", "Water", "Fire", "Grass")) |>
+  mutate(year = 2014)
+```
+
+```{r}
+#combined_df <- bind_rows(df1, df2, df3, df4, df5, df6)
+cardDesignCompletePokemonDataset <- bind_rows(baseSet, exCrystalGuardians, exDragonFrontiers, smBurningShadows, svPrismaticEvolutions, xyBase) |>
+  select(-extUPC) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Full Art"), 
+    "Full Art",
+    extRarity
+  )) |>
+  mutate(extRarity = if_else(
+    str_ends(cleanName, "Secret"), 
+    "Secret",
+    extRarity
+  ))
+```
+
+```{r}
+#Sub Type Name
+
+cardDesignCompletePokemonDataset |>
+  ggplot(aes(x = subTypeName, y = marketPrice, fill = year)) +
+  geom_boxplot()
+```
+
+
+```{r}
+library(tidyverse)
+library(DataExplorer)
+library(summarytools)
+library(stringr)
+
+pokemon <- read_csv("cardDesignCompletePokemonDataset.csv")
+
+# Basic dataset overview
+introduce(pokemon)
+
+# Summary of relevant variables
+pokemon |>
+  select(marketPrice, subTypeName, year) |>
+  summary()
+
+# Unique subtypes
+pokemon |>
+  count(subTypeName, sort = TRUE)
+
+# Number of cards per year
+pokemon |>
+  count(year, sort = TRUE)
+
+# Missing values
+pokemon |>
+  select(marketPrice, subTypeName, year) |>
+  profile_missing()
+
+subtype_summary <- pokemon |>
+  filter(!is.na(marketPrice), !is.na(subTypeName)) |>
+  group_by(subTypeName) |>
+  summarize(
+    number_of_cards = n(),
+    mean_price = mean(marketPrice),
+    median_price = median(marketPrice),
+    min_price = min(marketPrice),
+    max_price = max(marketPrice),
+    .groups = "drop"
+  ) |>
+  arrange(desc(mean_price))
+
+subtype_summary
+
+pokemon |>
+  filter(!is.na(marketPrice), !is.na(subTypeName)) |>
+  ggplot(aes(x = subTypeName, y = marketPrice)) +
+  geom_boxplot() +
+  labs(
+    title = "Market Price Distribution by Pokémon Card Subtype",
+    x = "Card Subtype",
+    y = "Market Price ($)"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+yearly_prices <- pokemon |>
+  filter(!is.na(marketPrice), !is.na(subTypeName), !is.na(year)) |>
+  group_by(year, subTypeName) |>
+  summarize(
+    mean_price = mean(marketPrice),
+    median_price = median(marketPrice),
+    number_of_cards = n(),
+    .groups = "drop"
+  )
+
+yearly_prices
+
+yearly_prices |>
+  ggplot(aes(x = year, y = mean_price, color = subTypeName)) +
+  geom_line(linewidth = 1) +
+  geom_point() +
+  labs(
+    title = "Average Pokémon Card Market Price Over Time",
+    subtitle = "Comparing card subtypes across years",
+    x = "Year",
+    y = "Average Market Price ($)",
+    color = "Card Subtype"
+  ) +
+  theme_minimal()
+
+yearly_prices |>
+  ggplot(aes(x = year, y = mean_price)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~ subTypeName, scales = "free_y") +
+  labs(
+    title = "Market Price Trends for Individual Card Subtypes",
+    x = "Year",
+    y = "Average Market Price ($)"
+  ) +
+  theme_minimal()
+
+yearly_prices |>
+  ggplot(aes(x = year, y = number_of_cards, color = subTypeName)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Number of Pokémon Cards by Subtype Over Time",
+    x = "Year",
+    y = "Number of Cards",
+    color = "Card Subtype"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+# Keep relevant variables
+pokemon_matching <- pokemon |>
+  select(cleanName, groupId, extNumber, year,
+         subTypeName, marketPrice) |>
+  filter(
+    !is.na(marketPrice),
+    !is.na(subTypeName),
+    !is.na(year)
+  )
+
+# Restructure so each card has a column for each subtype
+pokemon_wide <- pokemon_matching |>
+  group_by(cleanName, groupId, extNumber, year, subTypeName) |>
+  summarize(
+    marketPrice = mean(marketPrice),
+    .groups = "drop"
+  ) |>
+  pivot_wider(
+    names_from = subTypeName,
+    values_from = marketPrice
+  )
+
+pokemon_differences <- pokemon_wide |>
+  mutate(
+    holo_vs_normal = Holofoil - Normal,
+    reverse_vs_normal = `Reverse Holofoil` - Normal,
+    reverse_vs_holo = `Reverse Holofoil` - Holofoil
+  ) |>
+  pivot_longer(
+    cols = c(holo_vs_normal,
+             reverse_vs_normal,
+             reverse_vs_holo),
+    names_to = "comparison",
+    values_to = "price_difference"
+  ) |>
+  filter(!is.na(price_difference))
+
+yearly_differences <- pokemon_differences |>
+  group_by(year, comparison) |>
+  summarize(
+    median_difference = median(price_difference),
+    mean_difference = mean(price_difference),
+    number_of_cards = n(),
+    .groups = "drop"
+  )
+
+yearly_differences |>
+  ggplot(aes(
+    x = year,
+    y = median_difference,
+    color = comparison
+  )) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  labs(
+    title = "How Much More Valuable Are Holographic Pokémon Cards?",
+    subtitle = "Median price differences between identical cards by release year",
+    x = "Year Released",
+    y = "Median Market Price Difference ($)",
+    color = "Card Comparison"
+  ) +
+  scale_color_discrete(
+    labels = c(
+      "Holofoil - Normal",
+      "Reverse Holofoil - Holofoil",
+      "Reverse Holofoil - Normal"
+    )
+  ) +
+  theme_minimal()
+```
+
+```{r}
+pokemon |>
+  filter(
+    !is.na(name),
+    !is.na(marketPrice),
+    !is.na(subTypeName)
+  ) |>
+  ggplot(aes(
+    x = marketPrice,
+    y = reorder(name, marketPrice, FUN = median),
+    color = subTypeName
+  )) +
+  geom_point(
+    alpha = 0.6,
+    size = 1.8,
+    position = position_jitter(height = 0.15, width = 0)
+  ) +
+  labs(
+    title = "Pokémon Card Market Prices by Subtype",
+    subtitle = "Each dot represents an individual card",
+    x = "Market Price ($)",
+    y = "Pokémon",
+    color = "Card Subtype"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 5),
+    legend.position = "bottom"
+  )
+
+pokemon |>
+  filter(
+    !is.na(name),
+    !is.na(marketPrice),
+    !is.na(subTypeName),
+    !is.na(year)
+  ) |>
+  ggplot(aes(
+    x = marketPrice,
+    y = name,
+    color = subTypeName
+  )) +
+  geom_point(
+    alpha = 0.6,
+    size = 1.5,
+    position = position_jitter(height = 0.15, width = 0)
+  ) +
+  facet_wrap(~year) +
+  labs(
+    title = "Pokémon Card Prices by Subtype Across Years",
+    x = "Market Price ($)",
+    y = "Pokémon",
+    color = "Card Subtype"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 4),
+    legend.position = "bottom"
+  )
+```
+```{r}
+pokemon |>
+  filter(
+    !is.na(name),
+    !is.na(marketPrice),
+    subTypeName %in% c(
+      "Normal",
+      "Holofoil",
+      "Reverse Holofoil"
+    )
+  ) |>
+  ggplot(aes(
+    x = marketPrice,
+    y = reorder(name, marketPrice, FUN = median),
+    color = subTypeName
+  )) +
+  geom_point(
+    alpha = 0.6,
+    size = 1.8,
+    position = position_jitter(height = 0.15, width = 0)
+  ) +
+  labs(
+    title = "Pokémon Card Market Prices by Subtype",
+    subtitle = "Comparing Normal, Holofoil, and Reverse Holofoil cards",
+    x = "Market Price ($)",
+    y = "Pokémon",
+    color = "Card Subtype"
+  ) +
+  scale_color_manual(
+    values = c(
+      "Normal" = "gray50",
+      "Holofoil" = "gold",
+      "Reverse Holofoil" = "dodgerblue3"
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 6),
+    axis.text.x = element_text(size = 9),
+    legend.position = "bottom"
+  )
+```
+
+```{r}
+pokemon |>
+  filter(
+    !is.na(marketPrice),
+    !is.na(subTypeName),
+    !is.na(year),
+    marketPrice > 0
+  ) |>
+  ggplot(aes(
+    x = subTypeName,
+    y = marketPrice,
+    fill = subTypeName
+  )) +
+  geom_violin(
+    alpha = 0.6,
+    trim = FALSE
+  ) +
+  geom_boxplot(
+    width = 0.15,
+    outlier.shape = NA,
+    alpha = 0.8
+  ) +
+  facet_wrap(~year, ncol = 3) +
+  scale_y_log10(
+    labels = scales::dollar_format()
+  ) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title = "Distribution of Pokémon Card Market Prices by Subtype",
+    subtitle = "Comparing price distributions across release years",
+    x = "Card Subtype",
+    y = "Market Price (logarithmic scale)",
+    fill = "Card Subtype"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    strip.text = element_text(face = "bold", size = 12),
+    axis.text.x = element_text(angle = 30, hjust = 1),
+    plot.title = element_text(face = "bold", size = 15),
+    panel.spacing = unit(1.5, "lines")
+  )
+```
+
+```{r}
+pokemon |>
+  filter(
+    !is.na(subTypeName),
+    !is.na(year)
+  ) |>
+  count(year, subTypeName) |>
+  ggplot(aes(
+    x = subTypeName,
+    y = n,
+    fill = subTypeName
+  )) +
+  geom_col() +
+  facet_wrap(~year, scales = "free_y") +
+  scale_fill_brewer(palette = "Set2") +
+  labs(
+    title = "Pokémon Card Subtype Distribution by Year",
+    subtitle = "Number of cards released in each subtype",
+    x = "Card Subtype",
+    y = "Number of Cards",
+    fill = "Subtype"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_text(angle = 35, hjust = 1),
+    strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold", size = 15)
+  )
+```
+
